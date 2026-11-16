@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-analytics-route="/privacy.html">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,6 +7,18 @@
 <link rel="canonical" href="https://percentageincreasecalculator.app/privacy.html">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#1a3a35">
+<!-- analytics:start -->
+<script data-head>
+// Shared ?from=&to= numbers are read here and removed from the address bar, so they never reach analytics
+window.SHARED=new URLSearchParams(location.search);
+if(SHARED.has('from')||SHARED.has('to')){var q0=new URLSearchParams(location.search);q0.delete('from');q0.delete('to');q0.delete('cur');q0=q0.toString();history.replaceState(null,'',location.pathname+(q0?'?'+q0:'')+location.hash);}
+// First-party analytics (our own Supabase project). Off when the browser sends Do Not Track; the tracker itself
+// skips Global Privacy Control. Events fired before the tracker loads wait in a small queue.
+window.waq=[];window.wa=function(n,p){if(window.WebAnalytics)WebAnalytics.track(n,p);else waq.push([n,p]);};
+document.addEventListener('DOMContentLoaded',function(){var W=window.WebAnalytics;if(!W)return;if(navigator.doNotTrack!=='1')W.setConsent(true);waq.forEach(function(a){W.track(a[0],a[1]);});waq=[];});
+</script>
+<script defer src="https://szqxprjpaccnskjqdrkq.supabase.co/functions/v1/analytics/tracker.js"></script>
+<!-- analytics:end -->
 <link rel="icon" href="./favicon.ico" sizes="32x32">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -46,7 +58,7 @@ body{font-family:'Nunito',sans-serif;background:#1a3a35;color:#e8e0d4;line-heigh
 
 <div class="content">
 <h1>Privacy Policy</h1>
-<p class="updated">Last updated: November 11, 2026</p>
+<p class="updated">Last updated: November 15, 2026</p>
 
 <h2>1. Who We Are</h2>
 <p>Percentage Increase Calculator ("we", "us", "the site") is a free, open-source, client-side calculation tool available at <strong>percentageincreasecalculator.app</strong>. This Privacy Policy describes how we handle information when you use our site. We take your privacy seriously — and the short version is: we collect very little, and never the numbers you type.</p>
@@ -56,7 +68,7 @@ body{font-family:'Nunito',sans-serif;background:#1a3a35;color:#e8e0d4;line-heigh
 <ul>
   <li>We do <strong>not</strong> collect or transmit any values you enter into the calculator. All calculations happen locally on your device. Your last 10 results are saved automatically in your own browser only, for "Recent Calculations" (see section 4).</li>
   <li>We do <strong>not</strong> require or offer user accounts, email addresses, passwords, or any form of registration.</li>
-  <li>We do <strong>not</strong> build a profile about you or try to identify who you are. Our analytics only show aggregated usage (see section 5).</li>
+  <li>We do <strong>not</strong> build a profile about you or try to identify who you are. Our analytics only show aggregated usage and contain no personal details (see section 5).</li>
   <li>We do <strong>not</strong> sell, rent, or share any data with third parties for advertising or marketing purposes.</li>
   <li>We do <strong>not</strong> use retargeting pixels, social media trackers, or advertising networks.</li>
 </ul>
@@ -67,35 +79,35 @@ body{font-family:'Nunito',sans-serif;background:#1a3a35;color:#e8e0d4;line-heigh
   <li><strong>IP address</strong> — Your IP address may be temporarily logged by our hosting provider for security and operational purposes (e.g., DDoS protection). We do not access or analyze these logs ourselves.</li>
   <li><strong>HTTP request data</strong> — Standard information such as the page requested, referring URL, browser type, operating system, and timestamp may be recorded by the server infrastructure.</li>
 </ul>
-<p>This data is handled by our hosting infrastructure and is not used by us for tracking or user profiling. Separately, we use Google Analytics to understand aggregated usage, as described in section 5.</p>
+<p>This data is handled by our hosting infrastructure and is not used by us for tracking or user profiling. Separately, we run our own analytics service to understand aggregated usage, as described in section 5.</p>
 
 <h2>4. Cookies and Local Storage</h2>
 <p><strong>Local storage (Recent Calculations).</strong> After you calculate a result, the calculator saves your last 10 results (original value, new value and percentage) in your browser's local storage under the key <code>pic_history</code>, so you can reload them later. This data never leaves your device and is not sent to us or anyone else. You can delete it at any time with the "Clear" button or by clearing your browser's site data.</p>
 <p><strong>Local storage (decimal places).</strong> If you choose a number of decimal places, that choice (0–4) is saved under the key <code>pic_dp</code> so the calculator remembers it next time. It also stays on your device.</p>
 <p><strong>Share links.</strong> When you press "Share link", the calculator creates a web address containing your original and new values, plus the currency symbol if you typed one (for example <code>?from=80&amp;to=100</code>). That link only goes where you choose to send it. Our analytics record page addresses without these values.</p>
-<p><strong>Cookies.</strong> Google Analytics may set cookies to tell new visitors from returning ones. Visitors in the European Economic Area, the United Kingdom and Switzerland, and anyone whose browser sends a Global Privacy Control or Do Not Track signal, get no analytics cookies. For details, please see our <a href="./cookie-policy.html">Cookie Policy</a>.</p>
+<p><strong>Analytics identifiers.</strong> This site sets no cookies. Our analytics script stores a random visitor ID in your browser's local storage and a session ID in session storage (keys beginning with <code>wa_</code>), so visits can be counted without knowing who you are. They are not linked to your name, email or IP address. If your browser sends a Global Privacy Control or Do Not Track signal, the script stays off and stores nothing. You can also remove these IDs at any time by clearing this site's data in your browser. For details, please see our <a href="./cookie-policy.html">Cookie Policy</a>.</p>
 
 <h2>5. Third-Party Services</h2>
 <p>We use a minimal number of third-party services to operate this site:</p>
 <ul>
   <li><strong>Google Fonts</strong> — We load the Nunito and Sriracha typefaces from Google's font delivery network. When your browser requests these fonts, Google receives your IP address and standard HTTP headers. Google states that it does not use this data for advertising. For details, see <a href="https://developers.google.com/fonts/faq/privacy" target="_blank" rel="noopener">Google Fonts Privacy FAQ</a> and <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.</li>
-  <li><strong>Google Analytics 4</strong> — We use Google Analytics to measure how the site is used: pages viewed, time spent, approximate location (country and city level), device and browser type, the site that referred you, and simple tool events such as "a result was calculated", "a result was copied" or "a share link was created". The values you enter are never sent. Advertising features, Google signals and ad personalization are turned off. Google processes this data under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>; you can also install the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Google Analytics Opt-out Browser Add-on</a>.</li>
+  <li><strong>Our own analytics</strong> — We run a first-party analytics service on Supabase to see how the site is used: which pages are viewed, how long people stay and how far they scroll, and simple tool events such as "a result was calculated", "a result was copied", "a share link was created" or "a calculation could not be done". Each event carries only the page path (no query string), a random visitor and session ID, and a few fixed labels or counts. The numbers you enter are never sent, and we do not collect IP addresses, names or emails. The data is not shared with advertisers or used for ad targeting. Supabase may keep its own short-lived technical access logs.</li>
   <li id="feedback"><strong>Feedback form</strong> — Only when you choose to send feedback, the text you write, this site's domain and the page path (without any query string or fragment) are sent to our feedback service, which runs on Supabase in the Singapore region, and stored so we can read it and fix problems. To stop abuse, the service limits how many messages one connection can send per hour; for that it keeps a salted hash of your IP address for about an hour, not the address itself. Please don't include passwords or other private details. We read every message, but the form has no way for us to reply.</li>
   <li><strong>Hosting Provider</strong> — Our site is served through a hosting provider that may process server access logs containing IP addresses and request metadata for security and uptime purposes.</li>
   <li><strong>GitHub</strong> — Our source code is hosted on GitHub. If you visit our GitHub repository through links on this site, GitHub's privacy policy applies.</li>
 </ul>
 
 <h2>6. Data Retention</h2>
-<p>Calculator history stays in your browser until you clear it; we never receive it. Feedback messages are kept in the feedback service so we can track what has been fixed. Google Analytics data is kept for the retention period set in our Analytics account (the standard setting of 2 months for user-level data) and is then deleted automatically; aggregated reports may be kept longer. Any server logs maintained by our hosting provider are subject to their own retention policies and are typically rotated automatically within a short period.</p>
+<p>Calculator history stays in your browser until you clear it; we never receive it. Feedback messages are kept in the feedback service so we can track what has been fixed. Analytics events are kept in our analytics service so we can compare usage over time; they contain no personal details.</p>
 
 <h2>7. Children's Privacy</h2>
 <p>This site is a general-purpose mathematical tool suitable for all ages. We do not knowingly collect personal information from anyone, including children under the age of 13 (or the applicable age of digital consent in your jurisdiction). Since we do not collect personal data, there is no children's data to manage.</p>
 
 <h2>8. International Users</h2>
-<p>This site may be accessed from anywhere in the world. Since calculations are performed entirely in your browser with no data transmitted to us, there is no cross-border data transfer of your calculator inputs. Analytics data is processed by Google, which may store it on servers outside your country, including in the United States. Server-level data (such as IP addresses in access logs) may be processed in the country where our hosting infrastructure is located.</p>
+<p>This site may be accessed from anywhere in the world. Since calculations are performed entirely in your browser with no data transmitted to us, there is no cross-border data transfer of your calculator inputs. Analytics events are stored by Supabase, which may host them outside your country. Server-level data (such as IP addresses in access logs) may be processed in the country where our hosting infrastructure is located.</p>
 
 <h2>9. Your Rights</h2>
-<p>Depending on your jurisdiction, you may have rights regarding your personal data, including the right to access, correct, delete, or restrict processing. We do not hold any data that identifies you by name or email, and your calculator history exists only in your own browser, where you can delete it yourself. For analytics data, you can block it with the opt-out add-on or a Global Privacy Control signal. If you have concerns, please contact us and we will do our best to assist.</p>
+<p>Depending on your jurisdiction, you may have rights regarding your personal data, including the right to access, correct, delete, or restrict processing. We do not hold any data that identifies you by name or email, and your calculator history exists only in your own browser, where you can delete it yourself. For analytics, turn on Global Privacy Control or Do Not Track in your browser, or clear this site's data to remove the random IDs. If you have concerns, please contact us and we will do our best to assist.</p>
 
 <h2>10. External Links</h2>
 <p>This site contains links to third-party websites (such as GitHub and Google). We are not responsible for the content or privacy practices of those sites. We encourage you to read their privacy policies before providing them with any personal information.</p>

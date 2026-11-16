@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-analytics-route="/cookie-policy.html">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,6 +7,18 @@
 <link rel="canonical" href="https://percentageincreasecalculator.app/cookie-policy.html">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#1a3a35">
+<!-- analytics:start -->
+<script data-head>
+// Shared ?from=&to= numbers are read here and removed from the address bar, so they never reach analytics
+window.SHARED=new URLSearchParams(location.search);
+if(SHARED.has('from')||SHARED.has('to')){var q0=new URLSearchParams(location.search);q0.delete('from');q0.delete('to');q0.delete('cur');q0=q0.toString();history.replaceState(null,'',location.pathname+(q0?'?'+q0:'')+location.hash);}
+// First-party analytics (our own Supabase project). Off when the browser sends Do Not Track; the tracker itself
+// skips Global Privacy Control. Events fired before the tracker loads wait in a small queue.
+window.waq=[];window.wa=function(n,p){if(window.WebAnalytics)WebAnalytics.track(n,p);else waq.push([n,p]);};
+document.addEventListener('DOMContentLoaded',function(){var W=window.WebAnalytics;if(!W)return;if(navigator.doNotTrack!=='1')W.setConsent(true);waq.forEach(function(a){W.track(a[0],a[1]);});waq=[];});
+</script>
+<script defer src="https://szqxprjpaccnskjqdrkq.supabase.co/functions/v1/analytics/tracker.js"></script>
+<!-- analytics:end -->
 <link rel="icon" href="./favicon.ico" sizes="32x32">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -50,7 +62,7 @@ body{font-family:'Nunito',sans-serif;background:#1a3a35;color:#e8e0d4;line-heigh
 
 <div class="content">
 <h1>Cookie Policy</h1>
-<p class="updated">Last updated: November 11, 2026</p>
+<p class="updated">Last updated: November 15, 2026</p>
 
 <h2>1. What Are Cookies</h2>
 <p>Cookies are small text files that websites place on your device (computer, phone, or tablet) when you visit them. They are widely used to make websites work more efficiently, provide a better user experience, and give site owners information about how their site is being used.</p>
@@ -63,7 +75,7 @@ body{font-family:'Nunito',sans-serif;background:#1a3a35;color:#e8e0d4;line-heigh
 </ul>
 
 <h2>2. Cookies We Use</h2>
-<p>The only cookies on this site come from Google Analytics, which we use to measure aggregated usage (see section 3). We do not use cookies for:</p>
+<p>This site does <strong>not</strong> set any cookies. Our own analytics uses browser storage instead (see sections 3 and 4). We do not use cookies or browser storage for:</p>
 <ul>
   <li>Advertising or retargeting</li>
   <li>Session management (there are no user sessions)</li>
@@ -71,17 +83,17 @@ body{font-family:'Nunito',sans-serif;background:#1a3a35;color:#e8e0d4;line-heigh
   <li>Authentication (there are no user accounts)</li>
 </ul>
 
-<h2>3. Third-Party Cookies</h2>
+<h2>3. Analytics and Third-Party Services</h2>
 <p>Third-party services used by this site may set cookies on your device or receive standard request data. Below is a detailed breakdown:</p>
 
-<h3>Google Analytics</h3>
-<p>Google Analytics 4 helps us see which pages are used, how long visitors stay and which tool features are used. It may set these cookies on our domain:</p>
+<h3>Our analytics</h3>
+<p>We run our own first-party analytics on Supabase to see which pages are used, how long visitors stay and which tool features are used. It sets no cookies; instead it stores two random IDs in your browser:</p>
 <table>
-  <tr><th>Cookie</th><th>Purpose</th><th>Duration</th></tr>
-  <tr><td><code>_ga</code></td><td>Distinguishes one browser from another so visits can be counted</td><td>2 years</td></tr>
-  <tr><td><code>_ga_S6T4V70FRF</code></td><td>Keeps the current visit (session) together</td><td>2 years</td></tr>
+  <tr><th>Storage key</th><th>Purpose</th><th>Duration</th></tr>
+  <tr><td><code>wa_…_visitor</code> (local storage)</td><td>A random ID that lets visits from the same browser be counted once</td><td>Until you clear site data</td></tr>
+  <tr><td><code>wa_…_session</code> (session storage)</td><td>Keeps the current visit together</td><td>Ends when you close the tab, or after 30 minutes of inactivity</td></tr>
 </table>
-<p>Visitors in the European Economic Area, the United Kingdom and Switzerland, and anyone whose browser sends a Global Privacy Control or Do Not Track signal, get <strong>no</strong> analytics cookies; Google then receives only cookieless measurement pings. Advertising features, Google signals and ad personalization are off for everyone. The numbers you enter are never sent to Google. You can opt out completely with the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Google Analytics Opt-out Browser Add-on</a>.</p>
+<p>The IDs are not linked to your name, email or IP address, and the numbers you type are never sent. If your browser sends a Global Privacy Control or Do Not Track signal, the analytics script stays off and stores nothing.</p>
 
 <h3>Google Fonts</h3>
 <p>We use Google Fonts to display the Nunito and Sriracha typefaces. When your browser loads fonts from Google's servers, Google may receive and process:</p>
@@ -100,16 +112,16 @@ body{font-family:'Nunito',sans-serif;background:#1a3a35;color:#e8e0d4;line-heigh
 
 <table>
   <tr><th>Technology</th><th>Used?</th><th>Purpose</th></tr>
-  <tr><td>Cookies</td><td>Yes (analytics only)</td><td>Google Analytics cookies, as described in section 3</td></tr>
-  <tr><td>Local Storage</td><td>Yes</td><td>Key <code>pic_history</code>: your last 10 calculations, kept only in your browser for "Recent Calculations". Never sent to us. Remove it with the "Clear" button.<br>Key <code>pic_dp</code>: your decimal-places choice (0–4), saved only if you pick one. Never sent to us.</td></tr>
-  <tr><td>Session Storage</td><td>No</td><td>No session data is stored</td></tr>
+  <tr><td>Cookies</td><td>No</td><td>We do not set any cookies</td></tr>
+  <tr><td>Local Storage</td><td>Yes</td><td>Keys beginning with <code>wa_</code>: the analytics visitor ID described in section 3.<br>Key <code>pic_history</code>: your last 10 calculations, kept only in your browser for "Recent Calculations". Never sent to us. Remove it with the "Clear" button.<br>Key <code>pic_dp</code>: your decimal-places choice (0–4), saved only if you pick one. Never sent to us.</td></tr>
+  <tr><td>Session Storage</td><td>Yes</td><td>The analytics session ID described in section 3</td></tr>
   <tr><td>IndexedDB</td><td>No</td><td>Not used</td></tr>
-  <tr><td>Web Beacons</td><td>No</td><td>No tracking pixels are used (Google Analytics sends its measurements by script, as described above)</td></tr>
+  <tr><td>Web Beacons</td><td>No</td><td>No tracking pixels are used; our analytics sends its events by script, as described above</td></tr>
   <tr><td>Fingerprinting</td><td>No</td><td>We do not use browser fingerprinting techniques</td></tr>
 </table>
 
 <h2>5. How to Control Cookies</h2>
-<p>You can control or delete cookies, including the Google Analytics cookies, through your browser settings:</p>
+<p>You can control or delete cookies and other site data, including the analytics IDs, through your browser settings:</p>
 <ul>
   <li><strong>Chrome:</strong> Settings → Privacy and security → Cookies and other site data</li>
   <li><strong>Firefox:</strong> Settings → Privacy & Security → Cookies and Site Data</li>
@@ -119,10 +131,10 @@ body{font-family:'Nunito',sans-serif;background:#1a3a35;color:#e8e0d4;line-heigh
 <p>You can also use browser extensions such as uBlock Origin or Privacy Badger to block third-party requests entirely. Note that blocking Google Fonts requests may cause the site to display in your system's default font, but this will not affect the calculator's functionality.</p>
 
 <h2>6. Do Not Track</h2>
-<p>Some browsers send a "Do Not Track" (DNT) or Global Privacy Control (GPC) signal. When we detect either signal, Google Analytics runs without cookies, so your browser is not recognized from one visit to the next.</p>
+<p>Some browsers send a "Do Not Track" (DNT) or Global Privacy Control (GPC) signal. When we detect either signal, our analytics script does not run and stores nothing in your browser.</p>
 
 <h2>7. GDPR and Cookie Consent</h2>
-<p>Under the EU General Data Protection Regulation (GDPR) and the ePrivacy Directive, websites must obtain user consent before setting non-essential cookies. To respect this, analytics cookies are switched off by default for visitors in the European Economic Area, the United Kingdom and Switzerland, so no non-essential cookies are set there and no consent banner is shown. The local storage used by the calculator only holds results you created and your decimal-places setting, and is used solely to provide those features to you. We provide this policy for full transparency about how your browser interacts with our site and the third-party services it connects to.</p>
+<p>This site sets no cookies. Our analytics stores only two random IDs in browser storage, holds no names, emails or IP addresses, and never receives the numbers you enter. You can stop it with a Global Privacy Control or Do Not Track signal, or by clearing this site\'s data. The local storage used by the calculator only holds results you created and your decimal-places setting, and is used solely to provide those features to you. We provide this policy for full transparency about how your browser interacts with our site and the services it connects to.</p>
 
 <h2>8. Changes to This Policy</h2>
 <p>If we add advertising or any other services that set cookies, or change how analytics is configured, we will update this Cookie Policy accordingly and, if required by law, implement a cookie consent mechanism before those cookies are set. Changes will be reflected with an updated date at the top of this page.</p>

@@ -31,17 +31,18 @@
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the formula for percent increase?","acceptedAnswer":{"@type":"Answer","text":"The percent increase formula is (New − Original) ÷ Original × 100. For example, from 80 to 100 is (100 − 80) ÷ 80 × 100 = 25%."}},{"@type":"Question","name":"How do I calculate percentage increase between two numbers?","acceptedAnswer":{"@type":"Answer","text":"To calculate percentage increase between two numbers, subtract the original number from the new number, divide the difference by the original number, and multiply by 100. From 1,450 to 1,595 is 145 ÷ 1,450 × 100 = 10%."}},{"@type":"Question","name":"Can a percentage increase be more than 100%?","acceptedAnswer":{"@type":"Answer","text":"Yes. Anything that more than doubles has risen by more than 100%. Going from 50 to 150 is a 200% increase, because the rise of 100 is twice the starting value."}},{"@type":"Question","name":"What is the difference between percent increase and percentage points?","acceptedAnswer":{"@type":"Answer","text":"Percentage points measure the gap between two percentages; percent increase measures that gap relative to the starting one. A rate going from 4% to 5% is up 1 percentage point, or 25%."}},{"@type":"Question","name":"Is there a quick way to calculate percentage increase in your head?","acceptedAnswer":{"@type":"Answer","text":"Compare the change with the original and look for an easy fraction. A rise of a quarter of the starting value is 25%, a fifth is 20%, a tenth is 10%. From 40 to 50 the change is 10, a quarter of 40, so 25%."}},{"@type":"Question","name":"How do you calculate percentage increase with negative numbers?","acceptedAnswer":{"@type":"Answer","text":"Divide the change by the absolute value of the original. From −100 to −90 the change is +10, and 10 ÷ 100 × 100 = 10%, an increase. Dividing by −100 would wrongly show a decrease."}},{"@type":"Question","name":"How do I calculate percentage increase in Excel?","acceptedAnswer":{"@type":"Answer","text":"To calculate percentage increase in Excel, put the original value in A2 and the new value in B2, enter =(B2-A2)/A2 and format the cell as a percentage. Fill the formula down to do a whole column."}}]}
 </script>
 <meta name="theme-color" content="#1a3a35">
-<script data-ga>
-// GA4: analytics cookies off in EEA/UK/CH and with GPC/DNT, ads signals off everywhere; only loads on the live domain
-window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
-gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});
-gtag('consent','default',{analytics_storage:(navigator.globalPrivacyControl||navigator.doNotTrack==='1')?'denied':'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
-// Shared ?from=&to= numbers are read here and removed from the address bar before GA loads, so they never reach analytics
+<!-- analytics:start -->
+<script data-head>
+// Shared ?from=&to= numbers are read here and removed from the address bar, so they never reach analytics
 window.SHARED=new URLSearchParams(location.search);
-if(SHARED.has('from')||SHARED.has('to')){var gaQ=new URLSearchParams(location.search);gaQ.delete('from');gaQ.delete('to');gaQ.delete('cur');gaQ=gaQ.toString();history.replaceState(null,'',location.pathname+(gaQ?'?'+gaQ:'')+location.hash);}
-gtag('js',new Date());gtag('config','G-S6T4V70FRF');
-if(location.hostname==='percentageincreasecalculator.app'){var gaS=document.createElement('script');gaS.async=true;gaS.src='https://www.googletagmanager.com/gtag/js?id=G-S6T4V70FRF';document.head.appendChild(gaS);}
+if(SHARED.has('from')||SHARED.has('to')){var q0=new URLSearchParams(location.search);q0.delete('from');q0.delete('to');q0.delete('cur');q0=q0.toString();history.replaceState(null,'',location.pathname+(q0?'?'+q0:'')+location.hash);}
+// First-party analytics (our own Supabase project). Off when the browser sends Do Not Track; the tracker itself
+// skips Global Privacy Control. Events fired before the tracker loads wait in a small queue.
+window.waq=[];window.wa=function(n,p){if(window.WebAnalytics)WebAnalytics.track(n,p);else waq.push([n,p]);};
+document.addEventListener('DOMContentLoaded',function(){var W=window.WebAnalytics;if(!W)return;if(navigator.doNotTrack!=='1')W.setConsent(true);waq.forEach(function(a){W.track(a[0],a[1]);});waq=[];});
 </script>
+<script defer src="https://szqxprjpaccnskjqdrkq.supabase.co/functions/v1/analytics/tracker.js"></script>
+<!-- analytics:end -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Sriracha&display=swap" rel="stylesheet">
@@ -844,7 +845,21 @@ let skipSave = false;  // presets, shared links and history restores don't go in
 let _ht = null;
 
 const $=id=>document.getElementById(id);
-function track(name,params){try{if(typeof gtag==='function')gtag('event',name,params||{});}catch(e){}}
+// Events go to our own tracker, whose schema takes only a few fixed fields
+const slug=v=>String(v).toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'').slice(0,100)||'x';
+function track(name,params){
+  try{
+    const x=params||{},p={feature_id:name};
+    if(x.mode)p.status=x.mode;
+    if(x.dp!==undefined)p.status='dp'+x.dp;
+    if(x.method)p.source=x.method;
+    if(x.card)p.source=x.card;
+    if(x.preset)p.source=slug(x.preset);
+    if(typeof x.rows==='number')p.result_count=x.rows;
+    if(typeof x.steps==='number')p.result_count=x.steps;
+    if(window.wa)wa('feature_success',p);
+  }catch(e){}
+}
 const T=Object.assign({inc:'increase',dec:'decrease',incLabel:'Percentage Increase',decLabel:'Percentage Decrease'},window.PAGE_TERMS||{});
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -900,8 +915,11 @@ function origFrom(n,p){
 
 const warnFor={warnOrig:'origVal',warnNew:'newVal',warnPct:'pctVal'};
 let _sw=null; // warnings have their own announcement timer (clearing the result must not cancel it)
-function clearWarnings(){clearTimeout(_sw);Object.keys(warnFor).forEach(id=>{const el=$(id);el.style.display='none';el.textContent='';el.removeAttribute('data-active');$(warnFor[id]).removeAttribute('aria-invalid');});}
-function showWarn(id,msg){const el=$(id);el.textContent='⚠ '+msg;el.style.display='block';el.setAttribute('data-active','1');$(warnFor[id]).setAttribute('aria-invalid','true');clearTimeout(_sw);_sw=setTimeout(()=>{$('srStatus').textContent=msg;},900);}
+let _we=null;
+function clearWarnings(){clearTimeout(_sw);clearTimeout(_we);Object.keys(warnFor).forEach(id=>{const el=$(id);el.style.display='none';el.textContent='';el.removeAttribute('data-active');$(warnFor[id]).removeAttribute('aria-invalid');});}
+function showWarn(id,msg){const el=$(id);el.textContent='⚠ '+msg;el.style.display='block';el.setAttribute('data-active','1');$(warnFor[id]).setAttribute('aria-invalid','true');clearTimeout(_sw);_sw=setTimeout(()=>{$('srStatus').textContent=msg;},900);
+  const code=/0 \(|from 0|is 0/.test(msg)?'zero_original':/No original/.test(msg)?'no_original':'invalid_number';
+  clearTimeout(_we);_we=setTimeout(()=>{if(window.wa)wa('feature_error',{feature_id:'calculate',error_code:code});},1500);}
 
 // ===== MAIN CALCULATOR =====
 const roleToId={orig:'origVal',new:'newVal',pct:'pctVal'};

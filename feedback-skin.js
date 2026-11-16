@@ -39,9 +39,9 @@ const FEEDBACK_SKIN=`
           const done=!root.querySelector('.submit')?.disabled;
           if(done&&dialog.open&&status.textContent&&document.activeElement===document.body)field.focus();
         }).observe(status,{childList:true,characterData:true,subtree:true});
-        dialog.addEventListener('close',()=>window.gtag&&gtag('event','feedback_close'));
+        dialog.addEventListener('close',()=>window.wa&&wa('feature_success',{feature_id:'feedback_close'}));
       }
-      document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-feedback-open]'))window.gtag&&gtag('event','feedback_open');});
+      document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-feedback-open]'))window.wa&&wa('feature_success',{feature_id:'feedback_open'});});
     }
     return true;
   };

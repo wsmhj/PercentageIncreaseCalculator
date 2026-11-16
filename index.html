@@ -31,17 +31,18 @@
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I calculate percentage increase from one number to another?","acceptedAnswer":{"@type":"Answer","text":"Subtract the original from the new value, divide by the original, and multiply by 100. Or type both numbers into the percentage increase calculator above and skip the arithmetic."}},{"@type":"Question","name":"What's the difference between percentage increase and percentage change?","acceptedAnswer":{"@type":"Answer","text":"\"Increase\" means the value went up. \"Change\" is neutral and covers both directions. This tool handles either one: green for an increase, red for a decrease."}},{"@type":"Question","name":"Can I use this to calculate a percentage decrease?","acceptedAnswer":{"@type":"Answer","text":"Yes. If the new value is lower, the percentage increase calculator returns a negative result and labels it as a decrease."}},{"@type":"Question","name":"How do I find the new value after a known percentage increase?","acceptedAnswer":{"@type":"Answer","text":"Multiply the original by (1 + percentage ÷ 100). A $200 item with a 15% increase becomes $200 × 1.15 = $230. Enter the original and the percentage above and the new value fills in, or use the \"Quick: Value + Percent\" box."}},{"@type":"Question","name":"Can I paste numbers with dollar signs, commas or percent signs?","acceptedAnswer":{"@type":"Answer","text":"Yes. Values such as $1,200, 15% or 1.234,56 are read correctly, so you can paste straight from a spreadsheet or a web page."}},{"@type":"Question","name":"Does this work for large numbers like property values or revenue?","acceptedAnswer":{"@type":"Answer","text":"The percentage increase calculator works at any scale, from a $0.46 per-item price increase to revenue in the millions. The formula is the same either way."}}]}
 </script>
 <meta name="theme-color" content="#1a3a35">
-<script data-ga>
-// GA4: analytics cookies off in EEA/UK/CH and with GPC/DNT, ads signals off everywhere; only loads on the live domain
-window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
-gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});
-gtag('consent','default',{analytics_storage:(navigator.globalPrivacyControl||navigator.doNotTrack==='1')?'denied':'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
-// Shared ?from=&to= numbers are read here and removed from the address bar before GA loads, so they never reach analytics
+<!-- analytics:start -->
+<script data-head>
+// Shared ?from=&to= numbers are read here and removed from the address bar, so they never reach analytics
 window.SHARED=new URLSearchParams(location.search);
-if(SHARED.has('from')||SHARED.has('to')){var gaQ=new URLSearchParams(location.search);gaQ.delete('from');gaQ.delete('to');gaQ.delete('cur');gaQ=gaQ.toString();history.replaceState(null,'',location.pathname+(gaQ?'?'+gaQ:'')+location.hash);}
-gtag('js',new Date());gtag('config','G-S6T4V70FRF');
-if(location.hostname==='percentageincreasecalculator.app'){var gaS=document.createElement('script');gaS.async=true;gaS.src='https://www.googletagmanager.com/gtag/js?id=G-S6T4V70FRF';document.head.appendChild(gaS);}
+if(SHARED.has('from')||SHARED.has('to')){var q0=new URLSearchParams(location.search);q0.delete('from');q0.delete('to');q0.delete('cur');q0=q0.toString();history.replaceState(null,'',location.pathname+(q0?'?'+q0:'')+location.hash);}
+// First-party analytics (our own Supabase project). Off when the browser sends Do Not Track; the tracker itself
+// skips Global Privacy Control. Events fired before the tracker loads wait in a small queue.
+window.waq=[];window.wa=function(n,p){if(window.WebAnalytics)WebAnalytics.track(n,p);else waq.push([n,p]);};
+document.addEventListener('DOMContentLoaded',function(){var W=window.WebAnalytics;if(!W)return;if(navigator.doNotTrack!=='1')W.setConsent(true);waq.forEach(function(a){W.track(a[0],a[1]);});waq=[];});
 </script>
+<script defer src="https://szqxprjpaccnskjqdrkq.supabase.co/functions/v1/analytics/tracker.js"></script>
+<!-- analytics:end -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Sriracha&display=swap" rel="stylesheet">
@@ -842,7 +843,21 @@ let skipSave = false;  // presets, shared links and history restores don't go in
 let _ht = null;
 
 const $=id=>document.getElementById(id);
-function track(name,params){try{if(typeof gtag==='function')gtag('event',name,params||{});}catch(e){}}
+// Events go to our own tracker, whose schema takes only a few fixed fields
+const slug=v=>String(v).toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'').slice(0,100)||'x';
+function track(name,params){
+  try{
+    const x=params||{},p={feature_id:name};
+    if(x.mode)p.status=x.mode;
+    if(x.dp!==undefined)p.status='dp'+x.dp;
+    if(x.method)p.source=x.method;
+    if(x.card)p.source=x.card;
+    if(x.preset)p.source=slug(x.preset);
+    if(typeof x.rows==='number')p.result_count=x.rows;
+    if(typeof x.steps==='number')p.result_count=x.steps;
+    if(window.wa)wa('feature_success',p);
+  }catch(e){}
+}
 const T=Object.assign({inc:'increase',dec:'decrease',incLabel:'Percentage Increase',decLabel:'Percentage Decrease'},window.PAGE_TERMS||{});
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -898,8 +913,11 @@ function origFrom(n,p){
 
 const warnFor={warnOrig:'origVal',warnNew:'newVal',warnPct:'pctVal'};
 let _sw=null; // warnings have their own announcement timer (clearing the result must not cancel it)
-function clearWarnings(){clearTimeout(_sw);Object.keys(warnFor).forEach(id=>{const el=$(id);el.style.display='none';el.textContent='';el.removeAttribute('data-active');$(warnFor[id]).removeAttribute('aria-invalid');});}
-function showWarn(id,msg){const el=$(id);el.textContent='⚠ '+msg;el.style.display='block';el.setAttribute('data-active','1');$(warnFor[id]).setAttribute('aria-invalid','true');clearTimeout(_sw);_sw=setTimeout(()=>{$('srStatus').textContent=msg;},900);}
+let _we=null;
+function clearWarnings(){clearTimeout(_sw);clearTimeout(_we);Object.keys(warnFor).forEach(id=>{const el=$(id);el.style.display='none';el.textContent='';el.removeAttribute('data-active');$(warnFor[id]).removeAttribute('aria-invalid');});}
+function showWarn(id,msg){const el=$(id);el.textContent='⚠ '+msg;el.style.display='block';el.setAttribute('data-active','1');$(warnFor[id]).setAttribute('aria-invalid','true');clearTimeout(_sw);_sw=setTimeout(()=>{$('srStatus').textContent=msg;},900);
+  const code=/0 \(|from 0|is 0/.test(msg)?'zero_original':/No original/.test(msg)?'no_original':'invalid_number';
+  clearTimeout(_we);_we=setTimeout(()=>{if(window.wa)wa('feature_error',{feature_id:'calculate',error_code:code});},1500);}
 
 // ===== MAIN CALCULATOR =====
 const roleToId={orig:'origVal',new:'newVal',pct:'pctVal'};
