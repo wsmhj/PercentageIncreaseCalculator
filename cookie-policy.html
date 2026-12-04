@@ -12,12 +12,26 @@
 // Shared ?from=&to= numbers are read here and removed from the address bar, so they never reach analytics
 window.SHARED=new URLSearchParams(location.search);
 if(SHARED.has('from')||SHARED.has('to')){var q0=new URLSearchParams(location.search);q0.delete('from');q0.delete('to');q0.delete('cur');q0=q0.toString();history.replaceState(null,'',location.pathname+(q0?'?'+q0:'')+location.hash);}
-// First-party analytics (our own Supabase project). Off when the browser sends Do Not Track; the tracker itself
-// skips Global Privacy Control. Events fired before the tracker loads wait in a small queue.
-window.waq=[];window.wa=function(n,p){if(window.WebAnalytics)WebAnalytics.track(n,p);else waq.push([n,p]);};
-document.addEventListener('DOMContentLoaded',function(){var W=window.WebAnalytics;if(!W)return;if(navigator.doNotTrack!=='1')W.setConsent(true);waq.forEach(function(a){W.track(a[0],a[1]);});waq=[];});
+// Usage statistics by PVUV.ai (see privacy.html). The script is loaded only on the live site, and never in a browser
+// that switched statistics off on the privacy page or sends Global Privacy Control or Do Not Track. Events fired
+// before it loads wait in pvuv.q, which the script drains when it starts.
+(function(){
+var KEY='pic:analytics-off',HOST='percentageincreasecalculator.app',CK=['_pv_id','_pv_sid','_pv_ft','_pv_v','_pv_uid','_pv_c'];
+function off(){try{return localStorage.getItem(KEY)==='1';}catch(e){return false;}}
+function signal(){try{return navigator.globalPrivacyControl===true?'gpc':navigator.doNotTrack==='1'?'dnt':'';}catch(e){return '';}}
+window.pvuv=window.pvuv||function(){(window.pvuv.q=window.pvuv.q||[]).push([].slice.call(arguments));};
+window.wa=function(n,p){try{if(!off())window.pvuv('event',n,p||{});}catch(e){}};
+window.picAnalytics={off:off,signal:signal,setOptOut:function(o){try{
+  if(o){localStorage.setItem(KEY,'1');window.pvuv('consent','denied');
+    var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push('; Domain=.'+h.slice(i).join('.'));
+    CK.forEach(function(c){d.forEach(function(x){document.cookie=c+'=; Path=/; Max-Age=0'+x;});});
+    try{localStorage.removeItem('_pv_id');}catch(e){}
+    try{navigator.sendBeacon=function(){return true;};}catch(e){}
+  }else localStorage.removeItem(KEY);
+  location.reload();}catch(e){}}};
+if(location.hostname===HOST&&!off()&&!signal()){var s=document.createElement('script');s.defer=true;s.src='https://www.pvuv.ai/f.js';s.setAttribute('data-site','zBCaTcQX');s.setAttribute('data-api','https://in.pvuv.ai');s.setAttribute('data-sensors','off');document.head.appendChild(s);}
+})();
 </script>
-<script defer src="https://szqxprjpaccnskjqdrkq.supabase.co/functions/v1/analytics/tracker.js"></script>
 <!-- analytics:end -->
 <link rel="icon" href="./favicon.ico" sizes="32x32">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
@@ -62,7 +76,7 @@ body{font-family:'Nunito',sans-serif;background:#1a3a35;color:#e8e0d4;line-heigh
 
 <div class="content">
 <h1>Cookie Policy</h1>
-<p class="updated">Last updated: November 15, 2026</p>
+<p class="updated">Last updated: December 4, 2026</p>
 
 <h2>1. What Are Cookies</h2>
 <p>Cookies are small text files that websites place on your device (computer, phone, or tablet) when you visit them. They are widely used to make websites work more efficiently, provide a better user experience, and give site owners information about how their site is being used.</p>
@@ -75,7 +89,7 @@ body{font-family:'Nunito',sans-serif;background:#1a3a35;color:#e8e0d4;line-heigh
 </ul>
 
 <h2>2. Cookies We Use</h2>
-<p>This site does <strong>not</strong> set any cookies. Our own analytics uses browser storage instead (see sections 3 and 4). We do not use cookies or browser storage for:</p>
+<p>The only cookies are first-party statistics cookies set by our analytics service, PVUV.ai, for this site's own domain, and only when statistics are on and your device's time zone is outside the EU, the EEA and the UK (see section 3). There are no advertising cookies and no cookies from other domains. We do not use cookies or browser storage for:</p>
 <ul>
   <li>Advertising or retargeting</li>
   <li>Session management (there are no user sessions)</li>
@@ -86,14 +100,16 @@ body{font-family:'Nunito',sans-serif;background:#1a3a35;color:#e8e0d4;line-heigh
 <h2>3. Analytics and Third-Party Services</h2>
 <p>Third-party services used by this site may set cookies on your device or receive standard request data. Below is a detailed breakdown:</p>
 
-<h3>Our analytics</h3>
-<p>We run our own first-party analytics on Supabase to see which pages are used, how long visitors stay and which tool features are used. It sets no cookies; instead it stores two random IDs in your browser:</p>
+<h3>Usage statistics (PVUV.ai)</h3>
+<p>The live site loads an analytics script from PVUV.ai to see which pages are used, how long visitors stay and which tool features are used; what it records is listed in our <a href="./privacy.html">Privacy Policy</a>. When statistics are on and your device's time zone is outside the EU, the EEA and the UK, it sets these cookies on this site's own domain:</p>
 <table>
-  <tr><th>Storage key</th><th>Purpose</th><th>Duration</th></tr>
-  <tr><td><code>wa_…_visitor</code> (local storage)</td><td>A random ID that lets visits from the same browser be counted once</td><td>Until you clear site data</td></tr>
-  <tr><td><code>wa_…_session</code> (session storage)</td><td>Keeps the current visit together</td><td>Ends when you close the tab, or after 30 minutes of inactivity</td></tr>
+  <tr><th>Name</th><th>Purpose</th><th>Duration</th></tr>
+  <tr><td><code>_pv_id</code> (cookie, with a copy in local storage)</td><td>A random visitor ID that lets the statistics count returning browsers</td><td>About 13 months</td></tr>
+  <tr><td><code>_pv_sid</code> (cookie)</td><td>Groups the pages of one visit; a visit ends after 30 minutes without activity</td><td>Up to one day</td></tr>
+  <tr><td><code>_pv_ft</code> (cookie)</td><td>How you first arrived: the referring site and any campaign tags in the link</td><td>About 13 months</td></tr>
+  <tr><td><code>_pv_c</code> (cookie)</td><td>Only if the service, going by your network location, places you in the EU, the EEA or the UK although your time zone is elsewhere: it then deletes the three cookies above and sets this one to remember that. It holds no ID</td><td>One day</td></tr>
 </table>
-<p>The IDs are not linked to your name, email or IP address, and the numbers you type are never sent. If your browser sends a Global Privacy Control or Do Not Track signal, the analytics script stays off and stores nothing.</p>
+<p>While it works out which domain to use, the script also writes a test cookie, <code>_pv_t</code>, and deletes it in the same instant. On a device set to an EU, EEA or UK time zone the script sets no cookies, stores nothing and uses a new random ID each time a page is loaded. The numbers you type are never sent. The script is not loaded at all if you switch statistics off on the <a href="./privacy.html">Privacy Policy</a> page (the choice is kept in local storage under <code>pic:analytics-off</code>, and switching off deletes the cookies above), or if your browser sends a Global Privacy Control or Do Not Track signal.</p>
 
 <h3>Google Fonts</h3>
 <p>We use Google Fonts to display the Nunito and Sriracha typefaces. When your browser loads fonts from Google's servers, Google may receive and process:</p>
@@ -112,16 +128,16 @@ body{font-family:'Nunito',sans-serif;background:#1a3a35;color:#e8e0d4;line-heigh
 
 <table>
   <tr><th>Technology</th><th>Used?</th><th>Purpose</th></tr>
-  <tr><td>Cookies</td><td>No</td><td>We do not set any cookies</td></tr>
-  <tr><td>Local Storage</td><td>Yes</td><td>Keys beginning with <code>wa_</code>: the analytics visitor ID described in section 3.<br>Key <code>pic_history</code>: your last 10 calculations, kept only in your browser for "Recent Calculations". Never sent to us. Remove it with the "Clear" button.<br>Key <code>pic_dp</code>: your decimal-places choice (0–4), saved only if you pick one. Never sent to us.</td></tr>
-  <tr><td>Session Storage</td><td>Yes</td><td>The analytics session ID described in section 3</td></tr>
+  <tr><td>Cookies</td><td>Yes</td><td>Only the statistics cookies described in section 3, when statistics are on</td></tr>
+  <tr><td>Local Storage</td><td>Yes</td><td>Key <code>_pv_id</code>: the statistics visitor ID described in section 3.<br>Key <code>pic:analytics-off</code>: remembers that you switched statistics off. Only present if you did.<br>Key <code>pic_history</code>: your last 10 calculations, kept only in your browser for "Recent Calculations". Never sent to us. Remove it with the "Clear" button.<br>Key <code>pic_dp</code>: your decimal-places choice (0–4), saved only if you pick one. Never sent to us.</td></tr>
+  <tr><td>Session Storage</td><td>No</td><td>Not used</td></tr>
   <tr><td>IndexedDB</td><td>No</td><td>Not used</td></tr>
   <tr><td>Web Beacons</td><td>No</td><td>No tracking pixels are used; our analytics sends its events by script, as described above</td></tr>
-  <tr><td>Fingerprinting</td><td>No</td><td>We do not use browser fingerprinting techniques</td></tr>
+  <tr><td>Fingerprinting</td><td>No</td><td>We do not fingerprint browsers to identify you. PVUV.ai says its bot checks may use hashed fingerprint information to tell people from bots</td></tr>
 </table>
 
 <h2>5. How to Control Cookies</h2>
-<p>You can control or delete cookies and other site data, including the analytics IDs, through your browser settings:</p>
+<p>You can switch statistics off on the <a href="./privacy.html">Privacy Policy</a> page, and you can control or delete cookies and other site data, including the statistics cookies, through your browser settings:</p>
 <ul>
   <li><strong>Chrome:</strong> Settings → Privacy and security → Cookies and other site data</li>
   <li><strong>Firefox:</strong> Settings → Privacy & Security → Cookies and Site Data</li>
@@ -131,10 +147,10 @@ body{font-family:'Nunito',sans-serif;background:#1a3a35;color:#e8e0d4;line-heigh
 <p>You can also use browser extensions such as uBlock Origin or Privacy Badger to block third-party requests entirely. Note that blocking Google Fonts requests may cause the site to display in your system's default font, but this will not affect the calculator's functionality.</p>
 
 <h2>6. Do Not Track</h2>
-<p>Some browsers send a "Do Not Track" (DNT) or Global Privacy Control (GPC) signal. When we detect either signal, our analytics script does not run and stores nothing in your browser.</p>
+<p>Some browsers send a "Do Not Track" (DNT) or Global Privacy Control (GPC) signal. When we detect either signal, the statistics script is not loaded, so it records nothing and stores nothing in your browser.</p>
 
 <h2>7. GDPR and Cookie Consent</h2>
-<p>This site sets no cookies. Our analytics stores only two random IDs in browser storage, holds no names, emails or IP addresses, and never receives the numbers you enter. You can stop it with a Global Privacy Control or Do Not Track signal, or by clearing this site\'s data. The local storage used by the calculator only holds results you created and your decimal-places setting, and is used solely to provide those features to you. We provide this policy for full transparency about how your browser interacts with our site and the services it connects to.</p>
+<p>The only cookies are the first-party statistics cookies described in section 3. They are not set at all on devices with an EU, EEA or UK time zone, they hold a random ID rather than your name or email, and the statistics never receive the numbers you enter. You can stop them with the switch on the Privacy Policy page, with a Global Privacy Control or Do Not Track signal, or by clearing this site's data. The local storage used by the calculator only holds results you created and your decimal-places setting, and is used solely to provide those features to you. We provide this policy for full transparency about how your browser interacts with our site and the services it connects to.</p>
 
 <h2>8. Changes to This Policy</h2>
 <p>If we add advertising or any other services that set cookies, or change how analytics is configured, we will update this Cookie Policy accordingly and, if required by law, implement a cookie consent mechanism before those cookies are set. Changes will be reflected with an updated date at the top of this page.</p>

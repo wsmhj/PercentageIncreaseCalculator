@@ -36,12 +36,26 @@
 // Shared ?from=&to= numbers are read here and removed from the address bar, so they never reach analytics
 window.SHARED=new URLSearchParams(location.search);
 if(SHARED.has('from')||SHARED.has('to')){var q0=new URLSearchParams(location.search);q0.delete('from');q0.delete('to');q0.delete('cur');q0=q0.toString();history.replaceState(null,'',location.pathname+(q0?'?'+q0:'')+location.hash);}
-// First-party analytics (our own Supabase project). Off when the browser sends Do Not Track; the tracker itself
-// skips Global Privacy Control. Events fired before the tracker loads wait in a small queue.
-window.waq=[];window.wa=function(n,p){if(window.WebAnalytics)WebAnalytics.track(n,p);else waq.push([n,p]);};
-document.addEventListener('DOMContentLoaded',function(){var W=window.WebAnalytics;if(!W)return;if(navigator.doNotTrack!=='1')W.setConsent(true);waq.forEach(function(a){W.track(a[0],a[1]);});waq=[];});
+// Usage statistics by PVUV.ai (see privacy.html). The script is loaded only on the live site, and never in a browser
+// that switched statistics off on the privacy page or sends Global Privacy Control or Do Not Track. Events fired
+// before it loads wait in pvuv.q, which the script drains when it starts.
+(function(){
+var KEY='pic:analytics-off',HOST='percentageincreasecalculator.app',CK=['_pv_id','_pv_sid','_pv_ft','_pv_v','_pv_uid','_pv_c'];
+function off(){try{return localStorage.getItem(KEY)==='1';}catch(e){return false;}}
+function signal(){try{return navigator.globalPrivacyControl===true?'gpc':navigator.doNotTrack==='1'?'dnt':'';}catch(e){return '';}}
+window.pvuv=window.pvuv||function(){(window.pvuv.q=window.pvuv.q||[]).push([].slice.call(arguments));};
+window.wa=function(n,p){try{if(!off())window.pvuv('event',n,p||{});}catch(e){}};
+window.picAnalytics={off:off,signal:signal,setOptOut:function(o){try{
+  if(o){localStorage.setItem(KEY,'1');window.pvuv('consent','denied');
+    var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push('; Domain=.'+h.slice(i).join('.'));
+    CK.forEach(function(c){d.forEach(function(x){document.cookie=c+'=; Path=/; Max-Age=0'+x;});});
+    try{localStorage.removeItem('_pv_id');}catch(e){}
+    try{navigator.sendBeacon=function(){return true;};}catch(e){}
+  }else localStorage.removeItem(KEY);
+  location.reload();}catch(e){}}};
+if(location.hostname===HOST&&!off()&&!signal()){var s=document.createElement('script');s.defer=true;s.src='https://www.pvuv.ai/f.js';s.setAttribute('data-site','zBCaTcQX');s.setAttribute('data-api','https://in.pvuv.ai');s.setAttribute('data-sensors','off');document.head.appendChild(s);}
+})();
 </script>
-<script defer src="https://szqxprjpaccnskjqdrkq.supabase.co/functions/v1/analytics/tracker.js"></script>
 <!-- analytics:end -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -824,7 +838,7 @@ let skipSave = false;  // presets, shared links and history restores don't go in
 let _ht = null;
 
 const $=id=>document.getElementById(id);
-// Events go to our own tracker, whose schema takes only a few fixed fields
+// Events go to the analytics script (PVUV.ai) as a few small, flat fields
 const slug=v=>String(v).toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'').slice(0,100)||'x';
 function track(name,params){
   try{

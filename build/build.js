@@ -117,7 +117,7 @@ console.log('updated related links and FAQ JSON-LD in index.html');
 const urls = [
   { loc: SITE + '/', lastmod: TODAY, freq: 'monthly', pri: '1.0' },
   ...pages.map(p => ({ loc: `${SITE}/${p.slug}/`, lastmod: p.lastmod || TODAY, freq: 'monthly', pri: '0.8' })),
-  ...['privacy', 'terms', 'cookie-policy'].map(s => ({ loc: `${SITE}/${s}.html`, lastmod: '2026-11-11', freq: 'yearly', pri: '0.2' })),
+  ...['privacy', 'terms', 'cookie-policy'].map(s => ({ loc: `${SITE}/${s}.html`, lastmod: '2026-12-04', freq: 'yearly', pri: '0.2' })),
 ];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   urls.map(u => `  <url>\n    <loc>${u.loc}</loc>\n    <lastmod>${u.lastmod}</lastmod>\n    <changefreq>${u.freq}</changefreq>\n    <priority>${u.pri}</priority>\n  </url>`).join('\n') +

@@ -12,12 +12,26 @@
 // Shared ?from=&to= numbers are read here and removed from the address bar, so they never reach analytics
 window.SHARED=new URLSearchParams(location.search);
 if(SHARED.has('from')||SHARED.has('to')){var q0=new URLSearchParams(location.search);q0.delete('from');q0.delete('to');q0.delete('cur');q0=q0.toString();history.replaceState(null,'',location.pathname+(q0?'?'+q0:'')+location.hash);}
-// First-party analytics (our own Supabase project). Off when the browser sends Do Not Track; the tracker itself
-// skips Global Privacy Control. Events fired before the tracker loads wait in a small queue.
-window.waq=[];window.wa=function(n,p){if(window.WebAnalytics)WebAnalytics.track(n,p);else waq.push([n,p]);};
-document.addEventListener('DOMContentLoaded',function(){var W=window.WebAnalytics;if(!W)return;if(navigator.doNotTrack!=='1')W.setConsent(true);waq.forEach(function(a){W.track(a[0],a[1]);});waq=[];});
+// Usage statistics by PVUV.ai (see privacy.html). The script is loaded only on the live site, and never in a browser
+// that switched statistics off on the privacy page or sends Global Privacy Control or Do Not Track. Events fired
+// before it loads wait in pvuv.q, which the script drains when it starts.
+(function(){
+var KEY='pic:analytics-off',HOST='percentageincreasecalculator.app',CK=['_pv_id','_pv_sid','_pv_ft','_pv_v','_pv_uid','_pv_c'];
+function off(){try{return localStorage.getItem(KEY)==='1';}catch(e){return false;}}
+function signal(){try{return navigator.globalPrivacyControl===true?'gpc':navigator.doNotTrack==='1'?'dnt':'';}catch(e){return '';}}
+window.pvuv=window.pvuv||function(){(window.pvuv.q=window.pvuv.q||[]).push([].slice.call(arguments));};
+window.wa=function(n,p){try{if(!off())window.pvuv('event',n,p||{});}catch(e){}};
+window.picAnalytics={off:off,signal:signal,setOptOut:function(o){try{
+  if(o){localStorage.setItem(KEY,'1');window.pvuv('consent','denied');
+    var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push('; Domain=.'+h.slice(i).join('.'));
+    CK.forEach(function(c){d.forEach(function(x){document.cookie=c+'=; Path=/; Max-Age=0'+x;});});
+    try{localStorage.removeItem('_pv_id');}catch(e){}
+    try{navigator.sendBeacon=function(){return true;};}catch(e){}
+  }else localStorage.removeItem(KEY);
+  location.reload();}catch(e){}}};
+if(location.hostname===HOST&&!off()&&!signal()){var s=document.createElement('script');s.defer=true;s.src='https://www.pvuv.ai/f.js';s.setAttribute('data-site','zBCaTcQX');s.setAttribute('data-api','https://in.pvuv.ai');s.setAttribute('data-sensors','off');document.head.appendChild(s);}
+})();
 </script>
-<script defer src="https://szqxprjpaccnskjqdrkq.supabase.co/functions/v1/analytics/tracker.js"></script>
 <!-- analytics:end -->
 <link rel="icon" href="./favicon.ico" sizes="32x32">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
@@ -57,7 +71,7 @@ body{font-family:'Nunito',sans-serif;background:#1a3a35;color:#e8e0d4;line-heigh
 
 <div class="content">
 <h1>Terms of Service</h1>
-<p class="updated">Last updated: November 15, 2026</p>
+<p class="updated">Last updated: December 4, 2026</p>
 
 <h2>1. Acceptance of Terms</h2>
 <p>By accessing and using the website located at <strong>percentageincreasecalculator.app</strong> ("the site", "our site", "we", "us"), you acknowledge that you have read, understood, and agree to be bound by these Terms of Service ("Terms"). If you do not agree to these Terms, you must discontinue use of the site immediately.</p>
@@ -74,7 +88,7 @@ body{font-family:'Nunito',sans-serif;background:#1a3a35;color:#e8e0d4;line-heigh
   <li>Share links and a list of recent calculations saved in your own browser</li>
   <li>Educational content about percentage calculations</li>
 </ul>
-<p>All calculations are performed <strong>entirely within your web browser</strong> using JavaScript. No calculation data is transmitted to any server. We use our own analytics service to measure aggregated site usage, as described in our <a href="./privacy.html">Privacy Policy</a> and <a href="./cookie-policy.html">Cookie Policy</a>. The site does not require registration, login, or any form of payment.</p>
+<p>All calculations are performed <strong>entirely within your web browser</strong> using JavaScript. No calculation data is transmitted to any server. We use an analytics service, PVUV.ai, to measure site usage, as described in our <a href="./privacy.html">Privacy Policy</a> and <a href="./cookie-policy.html">Cookie Policy</a>. The site does not require registration, login, or any form of payment.</p>
 
 <h2>3. No Warranty and Accuracy Disclaimer</h2>
 <p>The site and all of its content, tools, and results are provided on an <strong>"as is" and "as available"</strong> basis, without warranties of any kind, either express or implied, including but not limited to:</p>
@@ -121,7 +135,7 @@ body{font-family:'Nunito',sans-serif;background:#1a3a35;color:#e8e0d4;line-heigh
 <p>This site uses the following third-party services:</p>
 <ul>
   <li><strong>Google Fonts</strong> — for web typography. Subject to <a href="https://developers.google.com/fonts/terms" target="_blank" rel="noopener">Google Fonts Terms</a>.</li>
-  <li><strong>Analytics</strong> — our own usage statistics, stored on Supabase, as described in our <a href="./privacy.html">Privacy Policy</a> and <a href="./cookie-policy.html">Cookie Policy</a>.</li>
+  <li><strong>Analytics</strong> — usage statistics kept by PVUV.ai, as described in our <a href="./privacy.html">Privacy Policy</a> and <a href="./cookie-policy.html">Cookie Policy</a>.</li>
   <li><strong>Feedback service</strong> — messages you choose to send with the Give feedback button are stored on Supabase, as described in our <a href="./privacy.html#feedback">Privacy Policy</a>.</li>
   <li><strong>GitHub</strong> — for source code hosting. Subject to <a href="https://docs.github.com/en/site-policy/github-terms/github-terms-of-service" target="_blank" rel="noopener">GitHub Terms of Service</a>.</li>
 </ul>

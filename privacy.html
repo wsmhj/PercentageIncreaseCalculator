@@ -12,12 +12,26 @@
 // Shared ?from=&to= numbers are read here and removed from the address bar, so they never reach analytics
 window.SHARED=new URLSearchParams(location.search);
 if(SHARED.has('from')||SHARED.has('to')){var q0=new URLSearchParams(location.search);q0.delete('from');q0.delete('to');q0.delete('cur');q0=q0.toString();history.replaceState(null,'',location.pathname+(q0?'?'+q0:'')+location.hash);}
-// First-party analytics (our own Supabase project). Off when the browser sends Do Not Track; the tracker itself
-// skips Global Privacy Control. Events fired before the tracker loads wait in a small queue.
-window.waq=[];window.wa=function(n,p){if(window.WebAnalytics)WebAnalytics.track(n,p);else waq.push([n,p]);};
-document.addEventListener('DOMContentLoaded',function(){var W=window.WebAnalytics;if(!W)return;if(navigator.doNotTrack!=='1')W.setConsent(true);waq.forEach(function(a){W.track(a[0],a[1]);});waq=[];});
+// Usage statistics by PVUV.ai (see privacy.html). The script is loaded only on the live site, and never in a browser
+// that switched statistics off on the privacy page or sends Global Privacy Control or Do Not Track. Events fired
+// before it loads wait in pvuv.q, which the script drains when it starts.
+(function(){
+var KEY='pic:analytics-off',HOST='percentageincreasecalculator.app',CK=['_pv_id','_pv_sid','_pv_ft','_pv_v','_pv_uid','_pv_c'];
+function off(){try{return localStorage.getItem(KEY)==='1';}catch(e){return false;}}
+function signal(){try{return navigator.globalPrivacyControl===true?'gpc':navigator.doNotTrack==='1'?'dnt':'';}catch(e){return '';}}
+window.pvuv=window.pvuv||function(){(window.pvuv.q=window.pvuv.q||[]).push([].slice.call(arguments));};
+window.wa=function(n,p){try{if(!off())window.pvuv('event',n,p||{});}catch(e){}};
+window.picAnalytics={off:off,signal:signal,setOptOut:function(o){try{
+  if(o){localStorage.setItem(KEY,'1');window.pvuv('consent','denied');
+    var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push('; Domain=.'+h.slice(i).join('.'));
+    CK.forEach(function(c){d.forEach(function(x){document.cookie=c+'=; Path=/; Max-Age=0'+x;});});
+    try{localStorage.removeItem('_pv_id');}catch(e){}
+    try{navigator.sendBeacon=function(){return true;};}catch(e){}
+  }else localStorage.removeItem(KEY);
+  location.reload();}catch(e){}}};
+if(location.hostname===HOST&&!off()&&!signal()){var s=document.createElement('script');s.defer=true;s.src='https://www.pvuv.ai/f.js';s.setAttribute('data-site','zBCaTcQX');s.setAttribute('data-api','https://in.pvuv.ai');s.setAttribute('data-sensors','off');document.head.appendChild(s);}
+})();
 </script>
-<script defer src="https://szqxprjpaccnskjqdrkq.supabase.co/functions/v1/analytics/tracker.js"></script>
 <!-- analytics:end -->
 <link rel="icon" href="./favicon.ico" sizes="32x32">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
@@ -58,7 +72,7 @@ body{font-family:'Nunito',sans-serif;background:#1a3a35;color:#e8e0d4;line-heigh
 
 <div class="content">
 <h1>Privacy Policy</h1>
-<p class="updated">Last updated: November 15, 2026</p>
+<p class="updated">Last updated: December 4, 2026</p>
 
 <h2>1. Who We Are</h2>
 <p>Percentage Increase Calculator ("we", "us", "the site") is a free, open-source, client-side calculation tool available at <strong>percentageincreasecalculator.app</strong>. This Privacy Policy describes how we handle information when you use our site. We take your privacy seriously — and the short version is: we collect very little, and never the numbers you type.</p>
@@ -68,7 +82,7 @@ body{font-family:'Nunito',sans-serif;background:#1a3a35;color:#e8e0d4;line-heigh
 <ul>
   <li>We do <strong>not</strong> collect or transmit any values you enter into the calculator. All calculations happen locally on your device. Your last 10 results are saved automatically in your own browser only, for "Recent Calculations" (see section 4).</li>
   <li>We do <strong>not</strong> require or offer user accounts, email addresses, passwords, or any form of registration.</li>
-  <li>We do <strong>not</strong> build a profile about you or try to identify who you are. Our analytics only show aggregated usage and contain no personal details (see section 5).</li>
+  <li>We do <strong>not</strong> build a profile about you or try to identify who you are. Our usage statistics are kept under a random visitor ID, not your name or email (see section 5).</li>
   <li>We do <strong>not</strong> sell, rent, or share any data with third parties for advertising or marketing purposes.</li>
   <li>We do <strong>not</strong> use retargeting pixels, social media trackers, or advertising networks.</li>
 </ul>
@@ -79,35 +93,37 @@ body{font-family:'Nunito',sans-serif;background:#1a3a35;color:#e8e0d4;line-heigh
   <li><strong>IP address</strong> — Your IP address may be temporarily logged by our hosting provider for security and operational purposes (e.g., DDoS protection). We do not access or analyze these logs ourselves.</li>
   <li><strong>HTTP request data</strong> — Standard information such as the page requested, referring URL, browser type, operating system, and timestamp may be recorded by the server infrastructure.</li>
 </ul>
-<p>This data is handled by our hosting infrastructure and is not used by us for tracking or user profiling. Separately, we run our own analytics service to understand aggregated usage, as described in section 5.</p>
+<p>This data is handled by our hosting infrastructure and is not used by us for tracking or user profiling. Separately, we use an analytics service, PVUV.ai, to understand how the site is used, as described in section 5.</p>
 
 <h2>4. Cookies and Local Storage</h2>
 <p><strong>Local storage (Recent Calculations).</strong> After you calculate a result, the calculator saves your last 10 results (original value, new value and percentage) in your browser's local storage under the key <code>pic_history</code>, so you can reload them later. This data never leaves your device and is not sent to us or anyone else. You can delete it at any time with the "Clear" button or by clearing your browser's site data.</p>
 <p><strong>Local storage (decimal places).</strong> If you choose a number of decimal places, that choice (0–4) is saved under the key <code>pic_dp</code> so the calculator remembers it next time. It also stays on your device.</p>
-<p><strong>Share links.</strong> When you press "Share link", the calculator creates a web address containing your original and new values, plus the currency symbol if you typed one (for example <code>?from=80&amp;to=100</code>). That link only goes where you choose to send it. Our analytics record page addresses without these values.</p>
-<p><strong>Analytics identifiers.</strong> This site sets no cookies. Our analytics script stores a random visitor ID in your browser's local storage and a session ID in session storage (keys beginning with <code>wa_</code>), so visits can be counted without knowing who you are. They are not linked to your name, email or IP address. If your browser sends a Global Privacy Control or Do Not Track signal, the script stays off and stores nothing. You can also remove these IDs at any time by clearing this site's data in your browser. For details, please see our <a href="./cookie-policy.html">Cookie Policy</a>.</p>
+<p><strong>Share links.</strong> When you press "Share link", the calculator creates a web address containing your original and new values, plus the currency symbol if you typed one (for example <code>?from=80&amp;to=100</code>). That link only goes where you choose to send it. When a shared link is opened, the page removes these values from the address before the statistics script loads, so the statistics record the address without them.</p>
+<p><strong>Statistics cookies.</strong> The only cookies are set by the statistics script (PVUV.ai, see section 5) for this site's own domain, and only when statistics are on and your device's time zone is outside the EU, the EEA and the UK: <code>_pv_id</code> (a random visitor ID, about 13 months, with a copy in local storage), <code>_pv_sid</code> (groups the pages of one visit, up to one day; a visit ends after 30 minutes without activity), <code>_pv_ft</code> (how you first arrived: the referring site and any campaign tags in the link, about 13 months) and <code>_pv_c</code> (one day, holds no ID; set only if the service, going by your network location, places you in the EU, the EEA or the UK although your time zone is elsewhere, after it deletes the three cookies before it). While it works out which domain to use, the script also writes a test cookie, <code>_pv_t</code>, and deletes it in the same instant. On a device set to an EU, EEA or UK time zone the script sets no cookies, stores nothing and uses a new random ID each time a page is loaded. There are no advertising cookies and no cookies from other domains.</p>
+<p><strong>Local storage (statistics switch).</strong> If you switch statistics off below, that choice is saved under the key <code>pic:analytics-off</code> so the script stays off in this browser. Clearing this site's data removes it, and all the entries above. For details, please see our <a href="./cookie-policy.html">Cookie Policy</a>.</p>
+<p class="optout"><label><input type="checkbox" id="stats-switch" aria-describedby="stats-state"> <strong>Usage statistics</strong></label><br><span id="stats-state">The switch needs JavaScript.</span></p>
 
 <h2>5. Third-Party Services</h2>
 <p>We use a minimal number of third-party services to operate this site:</p>
 <ul>
   <li><strong>Google Fonts</strong> — We load the Nunito and Sriracha typefaces from Google's font delivery network. When your browser requests these fonts, Google receives your IP address and standard HTTP headers. Google states that it does not use this data for advertising. For details, see <a href="https://developers.google.com/fonts/faq/privacy" target="_blank" rel="noopener">Google Fonts Privacy FAQ</a> and <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.</li>
-  <li><strong>Our own analytics</strong> — We run a first-party analytics service on Supabase to see how the site is used: which pages are viewed, how long people stay and how far they scroll, and simple tool events such as "a result was calculated", "a result was copied", "a share link was created" or "a calculation could not be done". Each event carries only the page path (no query string), a random visitor and session ID, and a few fixed labels or counts. The numbers you enter are never sent, and we do not collect IP addresses, names or emails. The data is not shared with advertisers or used for ad targeting. Supabase may keep its own short-lived technical access logs.</li>
+  <li><strong>PVUV.ai (usage statistics)</strong> — The live site loads an analytics script from PVUV.ai (<code>www.pvuv.ai</code>), which sends its records to <code>in.pvuv.ai</code>. If you switch statistics off in section 4, or your browser sends a Global Privacy Control or Do Not Track signal, the script is not loaded at all. While it is on, it records: page visits (the page address, the referring site, the browser, operating system and device type, the screen size, the browser language, the time, whether you interacted with the page, and, outside the EU, the EEA and the UK, your device's time zone); engagement (how long a page stays open, how far it is scrolled, how fast the page loaded and responded and how much its layout shifted, and when the pointer leaves through the top of the window); clicks (which buttons and links are clicked, links that lead to other sites, counts of repeated clicks on one control and of clicks that changed nothing, and a summary of pointer movement, not the path); tool events (a result calculated and which field was filled in, a result, percentage or formula copied, a share link created or opened, a preset scenario used and its name, the decimal places changed, values swapped, a card reset, a recent calculation restored or the history cleared, a batch calculated with the number of rows, copied or downloaded as CSV, and chain steps added or calculated with the number of steps), a calculation that could not be done with a short reason (such as an original value of zero or a value that is not a number); errors on the page (the error message with the name and line of the script file, and that a file failed to load); and signs that a visit is automated, so bots can be counted apart from people. The numbers you enter are never sent. Like any server, the service receives your IP address with each request; its <a href="https://www.pvuv.ai/privacy" target="_blank" rel="noopener">privacy policy</a> says its analytics records hold keyed hashes of IP addresses and network segments rather than a plain IP field, that its hosting may separately process IP addresses in request logs, that it works out an approximate location from the network, and that its bot checks may use hashed fingerprint information. These statistics are pseudonymous, not anonymous: they are kept under the random visitor ID described in section 4. By its own account PVUV.ai runs on Cloudflare and a hosted database. The data is not shared with advertisers or used for ad targeting.</li>
   <li id="feedback"><strong>Feedback form</strong> — Only when you choose to send feedback, the text you write, this site's domain and the page path (without any query string or fragment) are sent to our feedback service, which runs on Supabase in the Singapore region, and stored so we can read it and fix problems. To stop abuse, the service limits how many messages one connection can send per hour; for that it keeps a salted hash of your IP address for about an hour, not the address itself. Please don't include passwords or other private details. We read every message, but the form has no way for us to reply.</li>
   <li><strong>Hosting Provider</strong> — Our site is served through a hosting provider that may process server access logs containing IP addresses and request metadata for security and uptime purposes.</li>
   <li><strong>GitHub</strong> — Our source code is hosted on GitHub. If you visit our GitHub repository through links on this site, GitHub's privacy policy applies.</li>
 </ul>
 
 <h2>6. Data Retention</h2>
-<p>Calculator history stays in your browser until you clear it; we never receive it. Feedback messages are kept in the feedback service so we can track what has been fixed. Analytics events are kept in our analytics service so we can compare usage over time; they contain no personal details.</p>
+<p>Calculator history stays in your browser until you clear it; we never receive it. Feedback messages are kept in the feedback service so we can track what has been fixed. Usage statistics are stored by PVUV.ai, which sets its own retention and does not promise a deletion deadline; there is no automatic deletion on our side. The statistics cookies last as listed in section 4, or until you clear this site's data or switch statistics off.</p>
 
 <h2>7. Children's Privacy</h2>
 <p>This site is a general-purpose mathematical tool suitable for all ages. We do not knowingly collect personal information from anyone, including children under the age of 13 (or the applicable age of digital consent in your jurisdiction). Since we do not collect personal data, there is no children's data to manage.</p>
 
 <h2>8. International Users</h2>
-<p>This site may be accessed from anywhere in the world. Since calculations are performed entirely in your browser with no data transmitted to us, there is no cross-border data transfer of your calculator inputs. Analytics events are stored by Supabase, which may host them outside your country. Server-level data (such as IP addresses in access logs) may be processed in the country where our hosting infrastructure is located.</p>
+<p>This site may be accessed from anywhere in the world. Since calculations are performed entirely in your browser with no data transmitted to us, there is no cross-border data transfer of your calculator inputs. Usage statistics are processed by PVUV.ai and feedback is stored by Supabase; both may process data outside your country, under their standard terms. Server-level data (such as IP addresses in access logs) may be processed in the country where our hosting infrastructure is located.</p>
 
 <h2>9. Your Rights</h2>
-<p>Depending on your jurisdiction, you may have rights regarding your personal data, including the right to access, correct, delete, or restrict processing. We do not hold any data that identifies you by name or email, and your calculator history exists only in your own browser, where you can delete it yourself. For analytics, turn on Global Privacy Control or Do Not Track in your browser, or clear this site's data to remove the random IDs. If you have concerns, please contact us and we will do our best to assist.</p>
+<p>Depending on your jurisdiction, you may have rights regarding your personal data, including the right to access, correct, delete, or restrict processing. We do not hold any data that identifies you by name or email, and your calculator history exists only in your own browser, where you can delete it yourself. Because the statistics are kept under a random ID and not your name, we usually cannot find "your" events; switching statistics off in section 4 (which deletes the statistics cookies and the stored ID) and clearing this site's data is the most effective step. Turning on Global Privacy Control or Do Not Track in your browser has the same effect. If you have concerns, please contact us and we will do our best to assist.</p>
 
 <h2>10. External Links</h2>
 <p>This site contains links to third-party websites (such as GitHub and Google). We are not responsible for the content or privacy practices of those sites. We encourage you to read their privacy policies before providing them with any personal information.</p>
@@ -131,6 +147,13 @@ body{font-family:'Nunito',sans-serif;background:#1a3a35;color:#e8e0d4;line-heigh
   </div>
   <button type="button" class="f-fbbtn" data-feedback-open aria-haspopup="dialog"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/></svg> Give feedback</button>
 </footer>
+<script>
+// Statistics switch (section 4): the rules live in window.picAnalytics in the page head
+(function(){var A=window.picAnalytics,i=document.getElementById('stats-switch'),t=document.getElementById('stats-state');if(!A||!i||!t)return;
+var off=A.off(),sig=A.signal();i.checked=!off&&!sig;i.disabled=!!sig;
+t.textContent=sig?'Off: your browser sends a '+(sig==='gpc'?'Global Privacy Control':'Do Not Track')+' signal, so the statistics script is never loaded.':off?'Off in this browser: the statistics script is not loaded. Tick to turn them on again.':'On. Untick to stop them in this browser; the page reloads without the script.';
+i.addEventListener('change',function(){A.setOptOut(!i.checked);});})();
+</script>
 <script src="/feedback-widget.js" data-feedback-manual data-feedback-lang="en" defer></script>
 <script src="/feedback-skin.js" defer></script>
 
