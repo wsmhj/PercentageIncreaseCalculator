@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" data-analytics-route="/about/">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us - Percentage Increase Calculator</title>
+<meta name="description" content="About Percentage Increase Calculator: a free, open-source tool run by maoxiaolai, an independent developer. How the calculator works, how it is checked, and how it stays free.">
+<link rel="canonical" href="https://percentageincreasecalculator.app/about/">
+<meta name="theme-color" content="#1a3a35">
+<!-- analytics:start -->
+<script data-head>
+// Shared ?from=&to= numbers are read here and removed from the address bar, so they never reach analytics
+window.SHARED=new URLSearchParams(location.search);
+if(SHARED.has('from')||SHARED.has('to')){var q0=new URLSearchParams(location.search);q0.delete('from');q0.delete('to');q0.delete('cur');q0=q0.toString();history.replaceState(null,'',location.pathname+(q0?'?'+q0:'')+location.hash);}
+// Usage statistics by PVUV.ai (see privacy.html). The script is loaded only on the live site, and never in a browser
+// that switched statistics off on the privacy page or sends Global Privacy Control or Do Not Track. Events fired
+// before it loads wait in pvuv.q, which the script drains when it starts.
+(function(){
+var KEY='pic:analytics-off',HOST='percentageincreasecalculator.app',CK=['_pv_id','_pv_sid','_pv_ft','_pv_v','_pv_uid','_pv_c'];
+function off(){try{return localStorage.getItem(KEY)==='1';}catch(e){return false;}}
+function signal(){try{return navigator.globalPrivacyControl===true?'gpc':navigator.doNotTrack==='1'?'dnt':'';}catch(e){return '';}}
+window.pvuv=window.pvuv||function(){(window.pvuv.q=window.pvuv.q||[]).push([].slice.call(arguments));};
+window.wa=function(n,p){try{if(!off())window.pvuv('event',n,p||{});}catch(e){}};
+window.picAnalytics={off:off,signal:signal,setOptOut:function(o){try{
+  if(o){localStorage.setItem(KEY,'1');window.pvuv('consent','denied');
+    var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push('; Domain=.'+h.slice(i).join('.'));
+    CK.forEach(function(c){d.forEach(function(x){document.cookie=c+'=; Path=/; Max-Age=0'+x;});});
+    try{localStorage.removeItem('_pv_id');}catch(e){}
+    try{navigator.sendBeacon=function(){return true;};}catch(e){}
+  }else localStorage.removeItem(KEY);
+  location.reload();}catch(e){}}};
+if(location.hostname===HOST&&!off()&&!signal()){var s=document.createElement('script');s.defer=true;s.src='https://www.pvuv.ai/f.js';s.setAttribute('data-site','zBCaTcQX');s.setAttribute('data-api','https://in.pvuv.ai');s.setAttribute('data-sensors','off');document.head.appendChild(s);}
+})();
+</script>
+<!-- analytics:end -->
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Sriracha&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Nunito',sans-serif;background:#1a3a35;color:#e8e0d4;line-height:1.7;min-height:100vh;}
+.topnav{background:rgba(0,0,0,0.2);border-bottom:3px solid #2a5a50;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;backdrop-filter:blur(8px);}
+.topnav .logo{font-family:'Sriracha',cursive;font-size:16px;color:#7dffc4;text-decoration:none;display:flex;align-items:center;gap:8px;white-space:nowrap;}
+.topnav .logo .pct{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;background:#7dffc4;color:#1a3a35;font-family:'Nunito',sans-serif;font-weight:800;font-size:16px;border-radius:8px;transform:rotate(-3deg);}
+.content{max-width:680px;margin:0 auto;padding:48px 24px 60px;}
+.content code{font-family:"Courier New",monospace;background:rgba(125,255,196,0.1);padding:1px 5px;border-radius:3px;font-size:12px;color:#7dffc4;word-break:break-all;}
+.content h1{font-family:'Sriracha',cursive;font-size:clamp(24px,4vw,36px);color:#fff;margin-bottom:8px;}
+.content .updated{font-size:12px;color:#7ab8a6;margin-bottom:32px;}
+.content h2{font-family:'Sriracha',cursive;font-size:20px;color:#7dffc4;margin-top:32px;margin-bottom:10px;}
+.content p{font-size:14px;color:#9bbfb3;margin-bottom:14px;}
+.content ul{font-size:14px;color:#9bbfb3;margin:0 0 14px 20px;}
+.content ul li{margin-bottom:6px;}
+.content strong{color:#e8e0d4;}
+.content a{color:#7dffc4;text-decoration:none;}
+.content a:hover{text-decoration:underline;}
+.site-footer{background:#122a26;border-top:3px solid #2a5a50;color:#7ab8a6;padding:24px;text-align:center;font-size:11px;}
+.site-footer a{color:#7ab8a6;text-decoration:none;}
+.site-footer a:hover{color:#7dffc4;}
+.site-footer .f-links{margin-top:8px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap;font-size:11px;}
+.f-fbbtn{display:inline-flex;align-items:center;gap:5px;margin-top:12px;background:none;border:1px solid #2a5a50;border-radius:4px;color:#7dffc4;font-family:'Nunito',sans-serif;font-size:12px;font-weight:700;padding:6px 12px;min-height:34px;cursor:pointer;}
+.f-fbbtn:hover{background:#7dffc4;color:#1a3a35;}
+@media (pointer:coarse){.f-fbbtn{min-height:44px;}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"AboutPage","name":"About Percentage Increase Calculator","url":"https://percentageincreasecalculator.app/about/","dateModified":"2026-12-14","publisher":{"@type":"Organization","name":"Percentage Increase Calculator","url":"https://percentageincreasecalculator.app/","founder":{"@type":"Person","name":"maoxiaolai"}}}
+</script>
+</head>
+<body>
+
+<nav class="topnav">
+  <a class="logo" href="/"><span class="pct">%</span> Percentage Increase Calculator</a>
+</nav>
+
+<div class="content">
+<h1>About</h1>
+<p class="updated">Last updated: December 14, 2026</p>
+<h2>Who runs this site</h2>
+<p>Percentage Increase Calculator is run by maoxiaolai, an independent developer. It started in April 2026 as a single page that answers one question: how much did a number go up or down, in percent?</p>
+<h2>What the tools do</h2>
+<p>The main calculator takes any two of the original value, the new value and the percentage change, and works out the third. It shows the formula with your numbers in it, a bar chart of the two values and a plain-English sentence you can copy. Decreases are handled the same way and shown in red.</p>
+<p>Separate pages cover common cases with their own wording and examples: <a href="/percentage-gain-calculator/">investment gains</a>, <a href="/percentage-growth-calculator/">period-over-period growth</a>, <a href="/price-increase-calculator/">price increases</a>, <a href="/rate-increase-calculator/">rate increases</a> and <a href="/salary-increase-calculator/">salary raises</a>. The <a href="/how-to-calculate-percentage-increase/">step-by-step guide</a> explains the formula by hand and in Excel.</p>
+<h2>How results are checked</h2>
+<p>Every result uses the standard formula: (new − original) ÷ original × 100. If you find a number that looks wrong, please tell us through the feedback button below.</p>
+<h2>Free and private</h2>
+<p>There is no account and no paywall. The math runs in your browser; the values you type are not sent to us. What we do collect, such as anonymous usage statistics, is listed in the <a href="/privacy.html">Privacy Policy</a>.</p>
+<p>The source code is public under the Apache License 2.0 on <a href="https://github.com/wsmhj/PercentageIncreaseCalculator" target="_blank" rel="nofollow noopener">GitHub</a>.</p>
+<h2>Not financial advice</h2>
+<p>The calculators do arithmetic. They don't know your tax situation, fees or inflation, so use the results as a starting point, not as financial advice.</p>
+</div>
+<footer class="site-footer">
+  <div class="f-links">
+    <a href="/">Calculator</a>
+    <a href="/about/">About</a>
+    <a href="/contact/">Contact</a>
+    <a href="/privacy.html">Privacy Policy</a>
+    <a href="/terms.html">Terms of Service</a>
+    <a href="/cookie-policy.html">Cookie Policy</a>
+  </div>
+  <button type="button" class="f-fbbtn" data-feedback-open aria-haspopup="dialog"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/></svg> Give feedback</button>
+</footer>
+<script src="/feedback-widget.js" data-feedback-manual data-feedback-lang="en" defer></script>
+<script src="/feedback-skin.js" defer></script>
+
+</body>
+</html>

@@ -43,6 +43,18 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://percentageincreasecalculator.app/about/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://percentageincreasecalculator.app/contact/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
     <loc>https://percentageincreasecalculator.app/privacy.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>yearly</changefreq>

@@ -18,6 +18,11 @@
 
 - [How to calculate percentage increase](https://percentageincreasecalculator.app/how-to-calculate-percentage-increase/): the formula, worked examples, decreases and Excel
 
+## About
+
+- [About](https://percentageincreasecalculator.app/about/): who runs the site and how results are checked
+- [Contact](https://percentageincreasecalculator.app/contact/): feedback form and GitHub issues
+
 ## Policies
 
 - [Privacy](https://percentageincreasecalculator.app/privacy.html)
