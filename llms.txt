@@ -1,0 +1,25 @@
+# Percentage Increase Calculator
+
+> Free percentage increase calculator at https://percentageincreasecalculator.app/. Enter any two of original value, new value and percentage change and it solves the third, with the formula steps, a bar chart and a plain-English result. Handles decreases too. Runs in the browser, no signup. Source code: https://github.com/wsmhj/PercentageIncreaseCalculator (Apache 2.0).
+
+## Main tool
+
+- [Percentage increase calculator](https://percentageincreasecalculator.app/): percent change between two values, or a value increased by a percentage
+
+## Calculators
+
+- [Percentage gain calculator](https://percentageincreasecalculator.app/percentage-gain-calculator/): gain or loss on a stock or investment from buy and sell price
+- [Percentage growth calculator](https://percentageincreasecalculator.app/percentage-growth-calculator/): growth rate from one period to the next
+- [Price increase calculator](https://percentageincreasecalculator.app/price-increase-calculator/): how much a price went up, or apply an increase to a price
+- [Rate increase calculator](https://percentageincreasecalculator.app/rate-increase-calculator/): old and new rate for premiums, rent, hourly or interest rates
+- [Salary increase calculator](https://percentageincreasecalculator.app/salary-increase-calculator/): a raise as a percentage, or a new salary after a raise
+
+## Guides
+
+- [How to calculate percentage increase](https://percentageincreasecalculator.app/how-to-calculate-percentage-increase/): the formula, worked examples, decreases and Excel
+
+## Policies
+
+- [Privacy](https://percentageincreasecalculator.app/privacy.html)
+- [Terms](https://percentageincreasecalculator.app/terms.html)
+- [Cookie policy](https://percentageincreasecalculator.app/cookie-policy.html)
