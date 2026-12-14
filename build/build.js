@@ -91,7 +91,7 @@ for (const p of pages) {
 }
 
 // 2. Related-links blocks in index.html (between markers)
-for (const name of ['related', 'related2']) {
+for (const name of ['related']) {
   const START = `<!-- ${name}:start -->`, END = `<!-- ${name}:end -->`;
   if (index.includes(START) && index.includes(END)) {
     index = index.replace(new RegExp(START + '[\\s\\S]*?' + END), () => `${START}\n${relatedLinks('')}\n${END}`);
@@ -101,7 +101,7 @@ for (const name of ['related', 'related2']) {
 }
 
 // 3. Homepage FAQPage JSON-LD, generated from the visible FAQ so the two always match
-const faqHtml = (index.match(/<h2>Frequently Asked Questions<\/h2>([\s\S]*?)<h2>/) || [])[1];
+const faqHtml = (index.match(/<h2>Frequently Asked Questions<\/h2>([\s\S]*?)(?:<h2>|<\/main>)/) || [])[1]; // FAQ runs to the next section or the end of <main>
 if (faqHtml) {
   const qa = [...faqHtml.matchAll(/<h3>([\s\S]*?)<\/h3>\s*<p>([\s\S]*?)<\/p>/g)].map(m => ({ q: strip(m[1]), a: strip(m[2]) }));
   const ld = `<script type="application/ld+json">\n${JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: qa.map(x => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) })}\n</script>`;

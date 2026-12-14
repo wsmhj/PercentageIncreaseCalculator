@@ -102,6 +102,12 @@ body{
 .topnav .links{display:flex;gap:18px;}
 .topnav .links a{color:#7ab8a6;text-decoration:none;font-size:13px;font-weight:600;transition:color .15s;}
 .topnav .links a:hover{color:#7dffc4;}
+.topnav .links a{white-space:nowrap;}
+/* Medium screens: the links move to their own row under the logo instead of breaking mid-name */
+@media(min-width:601px) and (max-width:1439px){
+  .topnav{flex-wrap:wrap;row-gap:6px;padding-bottom:10px;}
+  .topnav .links{width:100%;flex-wrap:wrap;column-gap:18px;row-gap:4px;}
+}
 
 /* === STICKY RESULT === */
 .sticky-r{
@@ -519,6 +525,10 @@ button.acc-h:focus-visible{outline:2px solid #1a3a35;outline-offset:2px;border-r
   <a class="logo" href="/"><span class="pct">%</span> Percentage Increase Calculator</a>
   <div class="links">
     <a href="/">Home</a>
+    <a href="/price-increase-calculator/">Price Increase Calculator</a>
+    <a href="/percentage-gain-calculator/">Percentage Gain Calculator</a>
+    <a href="/percentage-growth-calculator/">Percentage Growth Calculator</a>
+    <a href="/rate-increase-calculator/">Rate Increase Calculator</a>
     <a href="#calculator">Calculator</a>
     <a href="#how-it-works">How It Works</a>
     <a href="#batch">Batch</a>
@@ -638,6 +648,7 @@ button.acc-h:focus-visible{outline:2px solid #1a3a35;outline-offset:2px;border-r
 <a href="/percentage-growth-calculator/">Percentage Growth Calculator</a>
 <a href="/price-increase-calculator/">Price Increase Calculator</a>
 <a href="/rate-increase-calculator/">Rate Increase Calculator</a>
+<a href="/salary-increase-calculator/">Salary Increase Calculator</a>
   </div>
 </div>
 </div>
@@ -802,6 +813,7 @@ button.acc-h:focus-visible{outline:2px solid #1a3a35;outline-offset:2px;border-r
 <a href="/percentage-growth-calculator/">Percentage Growth Calculator</a>
 <a href="/price-increase-calculator/">Price Increase Calculator</a>
 <a href="/rate-increase-calculator/">Rate Increase Calculator</a>
+<a href="/salary-increase-calculator/">Salary Increase Calculator</a>
 </div>
 </div>
 
@@ -984,7 +996,10 @@ function updateResult(orig,newv,pct,s){
   else if(lastSolved==='orig'){$('stL').textContent='Original';$('stV').textContent=money(orig,s);}
   else{$('stL').textContent=stDefault;$('stV').textContent=(isInc?'+':'')+shown+'%';}
 
-  const nlStr=same?`${money(newv,s)} is the same as ${money(orig,s)}: no change.`:`${money(newv,s)} is a ${fm(Math.abs(pct))}% ${isInc?T.inc:T.dec} from ${money(orig,s)}.`;
+  const pctTxt=fm(Math.abs(pct));
+  // "an" before numbers said with a vowel sound: 8, 11, 18, 80–89, 800…, 11,000, 18,000
+  const article=/^8|^1[18](\.|%|$)|^1[18],\d{3}(\.|$)/.test(pctTxt)?'an':'a';
+  const nlStr=same?`${money(newv,s)} is the same as ${money(orig,s)}: no change.`:`${money(newv,s)} is ${article} ${pctTxt}% ${isInc?T.inc:T.dec} from ${money(orig,s)}.`;
   $('nlText').textContent=nlStr;$('nlText').style.fontWeight='700';
   $('copyBtn').dataset.text=nlStr;
   ['copyBtn','copyPct','shareBtn'].forEach(id=>{$(id).style.display='';});

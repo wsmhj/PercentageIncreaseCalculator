@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salary Increase Calculator - Raise Percentage &amp; New Salary</title>
+<meta name="description" content="Free salary increase calculator. Enter your old and new pay to see the raise as a percentage, or apply a raise to see your new salary. Formula and worked examples.">
+<link rel="canonical" href="https://percentageincreasecalculator.app/salary-increase-calculator/">
+<meta property="og:site_name" content="Percentage Increase Calculator">
+<meta property="og:title" content="Salary Increase Calculator - Raise Percentage &amp; New Salary">
+<meta property="og:description" content="Free salary increase calculator. Enter your old and new pay to see the raise as a percentage, or apply a raise to see your new salary. Formula and worked examples.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://percentageincreasecalculator.app/salary-increase-calculator/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://percentageincreasecalculator.app/og/salary-increase-calculator.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://percentageincreasecalculator.app/og/salary-increase-calculator.jpg">
+<meta name="twitter:title" content="Salary Increase Calculator">
+<meta name="twitter:description" content="Free salary increase calculator. Enter your old and new pay to see the raise as a percentage, or apply a raise to see your new salary. Formula and worked examples.">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Salary Increase Calculator","description":"Free salary increase calculator. Enter your old and new pay to see the raise as a percentage, or apply a raise to see your new salary. Formula and worked examples.","url":"https://percentageincreasecalculator.app/salary-increase-calculator/","applicationCategory":"UtilityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://percentageincreasecalculator.app/"},{"@type":"ListItem","position":2,"name":"Salary Increase Calculator","item":"https://percentageincreasecalculator.app/salary-increase-calculator/"}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I calculate my salary increase percentage?","acceptedAnswer":{"@type":"Answer","text":"Subtract your old salary from your new salary, divide by the old salary, and multiply by 100. Going from $5,000 to $5,400 a month is 400 ÷ 5,000 × 100 = 8%."}},{"@type":"Question","name":"How much is an 8% raise on $5,000?","acceptedAnswer":{"@type":"Answer","text":"$5,000 × 0.08 = $400, so the new pay is $5,400. On a yearly basis that is $4,800 more."}},{"@type":"Question","name":"How do I find my salary before a raise?","acceptedAnswer":{"@type":"Answer","text":"Divide the new salary by 1 plus the raise as a decimal. After an 8% raise to $5,400, the old salary was 5,400 ÷ 1.08 = $5,000."}},{"@type":"Question","name":"Does the salary increase calculator work for hourly pay?","acceptedAnswer":{"@type":"Answer","text":"Yes. Enter the old and new hourly rate; the percentage is the same as for the yearly equivalent, as long as your hours stay the same."}},{"@type":"Question","name":"Can the salary increase calculator show a pay cut?","acceptedAnswer":{"@type":"Answer","text":"Yes. If the new salary is lower, the result turns red and is labelled a pay cut. Going from $5,000 to $4,600 a month is an 8% pay cut."}},{"@type":"Question","name":"Is the raise before or after tax?","acceptedAnswer":{"@type":"Answer","text":"Use the same basis for both numbers. If you enter gross pay, you get the gross raise. Take-home pay can rise by a slightly different percentage because of tax brackets and deductions."}}]}
+</script>
+<meta name="theme-color" content="#1a3a35">
+<!-- analytics:start -->
+<script data-head>
+// Shared ?from=&to= numbers are read here and removed from the address bar, so they never reach analytics
+window.SHARED=new URLSearchParams(location.search);
+if(SHARED.has('from')||SHARED.has('to')){var q0=new URLSearchParams(location.search);q0.delete('from');q0.delete('to');q0.delete('cur');q0=q0.toString();history.replaceState(null,'',location.pathname+(q0?'?'+q0:'')+location.hash);}
+// Usage statistics by PVUV.ai (see privacy.html). The script is loaded only on the live site, and never in a browser
+// that switched statistics off on the privacy page or sends Global Privacy Control or Do Not Track. Events fired
+// before it loads wait in pvuv.q, which the script drains when it starts.
+(function(){
+var KEY='pic:analytics-off',HOST='percentageincreasecalculator.app',CK=['_pv_id','_pv_sid','_pv_ft','_pv_v','_pv_uid','_pv_c'];
+function off(){try{return localStorage.getItem(KEY)==='1';}catch(e){return false;}}
+function signal(){try{return navigator.globalPrivacyControl===true?'gpc':navigator.doNotTrack==='1'?'dnt':'';}catch(e){return '';}}
+window.pvuv=window.pvuv||function(){(window.pvuv.q=window.pvuv.q||[]).push([].slice.call(arguments));};
+window.wa=function(n,p){try{if(!off())window.pvuv('event',n,p||{});}catch(e){}};
+window.picAnalytics={off:off,signal:signal,setOptOut:function(o){try{
+  if(o){localStorage.setItem(KEY,'1');window.pvuv('consent','denied');
+    var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push('; Domain=.'+h.slice(i).join('.'));
+    CK.forEach(function(c){d.forEach(function(x){document.cookie=c+'=; Path=/; Max-Age=0'+x;});});
+    try{localStorage.removeItem('_pv_id');}catch(e){}
+    try{navigator.sendBeacon=function(){return true;};}catch(e){}
+  }else localStorage.removeItem(KEY);
+  location.reload();}catch(e){}}};
+if(location.hostname===HOST&&!off()&&!signal()){var s=document.createElement('script');s.defer=true;s.src='https://www.pvuv.ai/f.js';s.setAttribute('data-site','zBCaTcQX');s.setAttribute('data-api','https://in.pvuv.ai');s.setAttribute('data-sensors','off');document.head.appendChild(s);}
+})();
+</script>
+<!-- analytics:end -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Sriracha&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+/* === CHALKBOARD BASE === */
+body{
+  font-family:'Nunito',sans-serif;
+  background:#1a3a35;
+  /* chalk dust texture */
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(255,255,255,0.03) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(255,255,255,0.02) 0%, transparent 40%),
+    url("data:image/svg+xml,%3Csvg width='200' height='200' viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  color:#e8e0d4;
+  line-height:1.55;
+  min-height:100vh;
+}
+
+/* === TOPNAV: chalk shelf === */
+.topnav{
+  background:#163330;
+  border-bottom:3px solid #2a5a50;
+  padding:12px 24px;
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:50;
+}
+.topnav .logo{
+  font-family:'Sriracha',cursive;
+  font-size:16px;color:#7dffc4;
+  text-decoration:none;
+  display:flex;align-items:center;gap:8px;
+  white-space:nowrap;
+}
+.topnav .logo .pct{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:32px;height:32px;
+  background:#7dffc4;color:#1a3a35;
+  font-family:'Nunito',sans-serif;font-weight:800;font-size:16px;
+  border-radius:8px;transform:rotate(-3deg);
+}
+.topnav .links{display:flex;gap:18px;}
+.topnav .links a{color:#7ab8a6;text-decoration:none;font-size:13px;font-weight:600;transition:color .15s;}
+.topnav .links a:hover{color:#7dffc4;}
+.topnav .links a{white-space:nowrap;}
+/* Medium screens: the links move to their own row under the logo instead of breaking mid-name */
+@media(min-width:601px) and (max-width:1439px){
+  .topnav{flex-wrap:wrap;row-gap:6px;padding-bottom:10px;}
+  .topnav .links{width:100%;flex-wrap:wrap;column-gap:18px;row-gap:4px;}
+}
+
+/* === STICKY RESULT === */
+.sticky-r{
+  position:sticky;top:var(--navh,58px);z-index:40;
+  background:#1a3a35;
+  border-bottom:1px solid #2a5a50;
+  padding:6px 24px;text-align:right;
+  transform:translateY(-100%);opacity:0;transition:transform .25s,opacity .25s;
+}
+.sticky-r.show{transform:translateY(0);opacity:1;}
+.sticky-r .sv{font-family:'Sriracha',cursive;font-size:22px;color:#7dffc4;}
+.sticky-r .sl{font-size:12px;color:#7ab8a6;text-transform:uppercase;letter-spacing:1px;margin-right:8px;}
+
+/* === HERO === */
+.hero{
+  text-align:center;
+  padding:48px 24px 36px;
+}
+.hero h1{
+  font-family:'Sriracha',cursive;
+  font-size:clamp(28px,5vw,46px);
+  color:#fff;
+  margin-bottom:10px;
+  text-shadow:0 2px 12px rgba(0,0,0,0.3);
+}
+.hero h1 span{color:#7dffc4;}
+.hero p{font-size:15px;color:#9bbfb3;max-width:440px;margin:0 auto;}
+
+/* === CHALK SCRIBBLES on the board === */
+.hero-deco{
+  font-family:'Sriracha',cursive;
+  color:rgba(255,255,255,0.06);
+  position:absolute;pointer-events:none;
+  font-size:48px;
+}
+
+/* === MAIN GRID === */
+.main{
+  max-width:960px;margin:0 auto;padding:0 20px 40px;
+  display:grid;grid-template-columns:1fr 340px;gap:20px;align-items:start;
+}
+@media(max-width:800px){.main{grid-template-columns:1fr;max-width:560px;}}
+
+/* === NOTEBOOK CARD: white paper with red margin line === */
+.nb{
+  background:#fffef9;
+  border:1px solid #d4cfc6;
+  border-radius:6px;
+  padding:20px 20px 20px 36px;
+  color:#333;
+  position:relative;
+  box-shadow:2px 3px 12px rgba(0,0,0,0.2);
+  margin-bottom:16px;
+  overflow:hidden;
+}
+/* Red margin line */
+.nb::before{
+  content:'';position:absolute;
+  left:28px;top:0;bottom:0;width:2px;
+  background:#e8a0a0;
+  z-index:2;
+}
+/* Blue lines (faint) */
+.nb::after{
+  content:'';position:absolute;
+  left:0;top:0;right:0;bottom:0;
+  background:repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 27px,
+    #d4dce8 27px,
+    #d4dce8 28px
+  );
+  opacity:0.3;border-radius:6px;
+  pointer-events:none;
+}
+.nb>*{position:relative;z-index:1;}
+
+.nb-title{
+  font-family:'Sriracha',cursive;
+  font-size:17px;color:#1a3a35;
+  margin-bottom:14px;
+  padding-bottom:8px;
+  border-bottom:2px solid #1a3a35;
+}
+
+/* === FORM FIELDS === */
+.field{margin-bottom:14px;}
+.field:last-child{margin-bottom:0;}
+.field label{
+  font-size:12px;font-weight:700;color:#555;
+  margin-bottom:4px;display:block;
+}
+.field input{
+  width:100%;padding:9px 10px;
+  border:2px solid #d4cfc6;border-radius:5px;
+  font-family:'Nunito',sans-serif;font-size:16px;font-weight:600;color:#1a3a35;
+  background:#fff;outline:none;
+  transition:border-color .15s,box-shadow .15s;
+}
+.field input:focus{border-color:#1a3a35;box-shadow:0 0 0 3px rgba(26,58,53,0.12);}
+.field input.has-suf{padding-right:28px;}
+.field .iw{position:relative;}
+.field .suf{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:15px;color:#6b6b6b;font-weight:700;pointer-events:none;}
+.field input::placeholder{color:#767676;}
+.field-sub{font-size:12px;color:#6b6b6b;margin-top:3px;}
+.field-warn{font-size:12px;color:#c0392b;margin-top:3px;display:none;font-weight:700;}
+
+/* === EXAMPLE TAGS === */
+.examples{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px;}
+.examples button{
+  padding:4px 10px;
+  background:#f0ede6;border:1px solid #d4cfc6;border-radius:4px;
+  font-family:'Nunito',sans-serif;font-size:12px;font-weight:600;color:#666;
+  cursor:pointer;transition:all .12s;
+}
+.examples button:hover{background:#1a3a35;color:#7dffc4;border-color:#1a3a35;}
+
+/* === RESULT === */
+.result-panel{position:relative;}
+.rbox{
+  padding:24px;border-radius:6px;text-align:center;margin-bottom:14px;
+  border:2px solid;position:relative;
+}
+.rbox.increase{background:#e6f9f0;border-color:#a3e4c4;}
+.rbox.decrease{background:#fde8e8;border-color:#f5b4b4;}
+.rbox .rl{font-size:12px;text-transform:uppercase;letter-spacing:1.5px;font-weight:800;margin-bottom:4px;}
+.rbox.increase .rl{color:#15804d;}
+.rbox.decrease .rl{color:#b91c1c;}
+.rbox .rv{font-family:'Sriracha',cursive;font-size:40px;line-height:1;word-break:break-all;}
+.rbox.increase .rv{color:#0d6b3e;}
+.rbox.decrease .rv{color:#b91c1c;}
+.rbox .rd{font-size:13px;color:#666;margin-top:6px;}
+.rbox .arrow-icon{position:absolute;top:10px;right:14px;opacity:.12;font-size:22px;}
+
+/* NL */
+.nl{background:#f5f3ee;border:1px solid #d4cfc6;border-radius:5px;padding:10px 12px;margin-bottom:12px;font-size:13px;color:#555;line-height:1.5;word-break:break-word;}
+.nl strong{color:#1a3a35;}
+.cbtn{
+  display:inline-flex;align-items:center;gap:3px;
+  margin-top:6px;
+  background:#1a3a35;border:none;border-radius:4px;
+  padding:4px 10px;font-size:12px;font-weight:700;color:#7dffc4;
+  cursor:pointer;font-family:'Nunito',sans-serif;transition:opacity .12s;
+}
+.cbtn:hover{opacity:.8;}
+.cbtn.copied{background:#0d6b3e;}
+.nl .acts{display:flex;gap:6px;flex-wrap:wrap;}
+
+/* History */
+.nb-title.tr{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.reset-btn{
+  flex-shrink:0;padding:3px 10px;
+  background:#f0ede6;border:1px solid #d4cfc6;border-radius:4px;
+  font-family:'Nunito',sans-serif;font-size:12px;font-weight:700;color:#555;
+  cursor:pointer;transition:all .12s;
+}
+.reset-btn:hover{background:#1a3a35;color:#7dffc4;border-color:#1a3a35;}
+.hist-clear{background:none;border:none;font-family:'Nunito',sans-serif;font-size:12px;font-weight:600;color:#6b6b6b;cursor:pointer;text-decoration:underline;}
+.hist-clear:hover{color:#1a3a35;}
+.hist{list-style:none;display:flex;flex-direction:column;gap:4px;}
+.hist button{
+  width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;
+  padding:6px 10px;background:#f0ede6;border:1px solid #d4cfc6;border-radius:4px;
+  font-family:'Nunito',sans-serif;font-size:13px;font-weight:600;color:#555;
+  cursor:pointer;text-align:left;transition:border-color .12s;
+}
+.hist button:hover{border-color:#1a3a35;}
+.hist .hv{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.hist .hp{font-weight:800;flex-shrink:0;}
+.hist .hp.up{color:#0d6b3e;}
+.hist .hp.down{color:#b91c1c;}
+.hist-note{font-size:12px;color:#6b6b6b;margin-top:8px;}
+
+/* Chart */
+.chart-area{margin-bottom:12px;}
+.chart-area .ch-title{font-size:12px;font-weight:700;color:#6b6b6b;margin-bottom:6px;}
+.bar-row{display:flex;align-items:center;gap:5px;margin-bottom:4px;}
+.bar-label{width:40px;font-size:12px;font-weight:700;color:#6b6b6b;text-align:right;flex-shrink:0;}
+.bar-track{flex:1;height:18px;background:#eae7e0;border-radius:3px;overflow:hidden;min-width:0;}
+.bar-fill{height:100%;border-radius:3px;transition:width .35s;}
+.bar-fill.orig{background:#bbb;}
+.bar-fill.newv{background:#1a3a35;}
+.bar-fill.decr{background:#c0392b;}
+.bar-val{font-size:12px;font-weight:700;color:#333;min-width:36px;flex-shrink:0;text-align:right;}
+
+/* Steps */
+.steps-box{background:#f5f3ee;border:1px solid #d4cfc6;border-radius:5px;padding:12px 14px;margin-bottom:12px;}
+.steps-box .st{font-size:12px;font-weight:800;color:#1a3a35;margin-bottom:6px;}
+.steps-box pre{font-family:'Courier New',monospace;font-size:12px;color:#555;line-height:1.8;white-space:pre-wrap;word-break:break-word;}
+.steps-box pre .hl{color:#0d6b3e;font-weight:700;}
+
+/* Reverse calc */
+.rev-row{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;}
+.rev-row .field{flex:1;margin-bottom:0;min-width:100px;}
+.rev-result{font-family:'Sriracha',cursive;font-size:22px;color:#0d6b3e;padding:9px 0;text-align:center;min-width:70px;}
+
+/* Accordion */
+.acc-h{display:flex;align-items:center;justify-content:space-between;cursor:pointer;padding:8px 0;user-select:none;}
+.acc-h .nb-title{margin:0;border:0;padding:0;flex:1;}
+.acc-h .chevron{font-size:18px;color:#6b6b6b;transition:transform .25s;display:inline-block;}
+.acc-h.open .chevron{transform:rotate(180deg);}
+.acc-b{max-height:0;overflow:hidden;transition:max-height .3s ease;}
+.acc-b.open{max-height:4000px;}
+
+/* ± toggle (touch screens have no minus key on the number pad) */
+.pm{
+  display:none;position:absolute;top:50%;right:6px;transform:translateY(-50%);
+  width:32px;height:30px;align-items:center;justify-content:center;padding:0;
+  background:#f0ede6;border:1px solid #d4cfc6;border-radius:4px;
+  font-family:'Nunito',sans-serif;font-size:16px;font-weight:800;color:#555;cursor:pointer;
+}
+.tr-acts{display:flex;gap:6px;flex-shrink:0;}
+
+/* Decimal places */
+.dp-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:14px;padding-top:12px;border-top:1px dashed #d4cfc6;font-size:12px;font-weight:700;color:#555;}
+.seg{display:inline-flex;border:1px solid #d4cfc6;border-radius:4px;overflow:hidden;}
+.seg button{padding:5px 11px;background:#f0ede6;border:none;border-left:1px solid #d4cfc6;font-family:'Nunito',sans-serif;font-size:12px;font-weight:700;color:#666;cursor:pointer;}
+.seg button:first-child{border-left:none;}
+.seg button:hover{color:#1a3a35;}
+.seg button.on{background:#1a3a35;color:#7dffc4;}
+
+/* Excel formula */
+.xl-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.xl-row code{font-family:'Courier New',monospace;font-size:14px;font-weight:700;color:#1a3a35;background:#fff;border:1px solid #d4cfc6;border-radius:4px;padding:4px 8px;}
+.xl-row .cbtn{margin-top:0;}
+.xl-note{font-size:12px;color:#6b6b6b;margin-top:6px;line-height:1.5;}
+
+/* Batch + chained tools */
+.tools{max-width:960px;margin:0 auto;padding:0 20px 8px;}
+@media(max-width:800px){.tools{max-width:560px;}}
+.tool-desc{font-size:13px;color:#666;line-height:1.55;margin-bottom:10px;}
+.tools textarea{
+  width:100%;min-height:120px;padding:10px;resize:vertical;
+  border:2px solid #d4cfc6;border-radius:5px;background:#fff;outline:none;
+  font-family:'Courier New',monospace;font-size:14px;line-height:1.6;color:#1a3a35;
+}
+.tools textarea:focus{border-color:#1a3a35;box-shadow:0 0 0 3px rgba(26,58,53,0.12);}
+.b-sum{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 10px;}
+.b-sum span{background:#f5f3ee;border:1px solid #d4cfc6;border-radius:4px;padding:5px 9px;font-size:12px;color:#555;}
+.b-sum b{color:#1a3a35;}
+.b-wrap{overflow-x:auto;border:1px solid #d4cfc6;border-radius:5px;background:#fff;margin-bottom:4px;}
+.b-tbl{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;}
+.b-tbl th{background:#f0ede6;color:#555;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;text-align:right;padding:7px 10px;white-space:nowrap;}
+.b-tbl td{padding:6px 10px;border-top:1px solid #eae7e0;text-align:right;white-space:nowrap;color:#333;}
+.b-tbl th:nth-child(-n+2),.b-tbl td:nth-child(-n+2){text-align:left;}
+.b-tbl td:first-child{color:#6b6b6b;}
+.b-tbl.nolabel .b-lab{display:none;}
+.b-tbl .up{color:#0d6b3e;font-weight:800;}
+.b-tbl .down{color:#b91c1c;font-weight:800;}
+.b-tbl tr.bad td{color:#c0392b;font-style:italic;text-align:left;}
+@media(max-width:480px){
+  #bTbl th:first-child,#bTbl td:first-child,#bTbl .b-chg{display:none;}
+  .b-tbl th,.b-tbl td{padding:6px;}
+  #bTbl tr.bad td{white-space:normal;}
+}
+.c-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;}
+@media(max-width:640px){.c-grid{grid-template-columns:1fr;}}
+.c-step{display:flex;align-items:flex-end;gap:6px;}
+.c-step>div{flex:1;}
+.c-del{flex-shrink:0;width:34px;height:40px;background:none;border:1px solid #d4cfc6;border-radius:5px;font-size:18px;color:#6b6b6b;cursor:pointer;}
+.c-del:hover{color:#c0392b;border-color:#c0392b;}
+.c-res .rbox{margin-bottom:10px;}
+.c-res .rbox .rv{font-size:34px;}
+.c-note{font-size:12px;color:#555;background:#f5f3ee;border:1px solid #d4cfc6;border-radius:5px;padding:9px 11px;line-height:1.55;margin-bottom:10px;}
+.c-res .b-tbl td:first-child{color:#555;}
+.c-empty{font-size:13px;color:#6b6b6b;padding:12px 0;}
+.c-res .b-tbl th:nth-child(2),.c-res .b-tbl td:nth-child(2){text-align:right;}
+
+/* === LAYOUT: calculator, then result, then the rest (phones get the result right under the inputs) === */
+.main{grid-template-areas:"calc res" "rest res";row-gap:0;}
+.main>.o-calc{grid-area:calc;}
+.right-col{grid-area:res;}
+.left-col{grid-area:rest;}
+@media(max-width:800px){.main{grid-template-areas:"calc" "res" "rest";}}
+
+/* Accessibility helpers */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:#7dffc4;color:#1a3a35;font-weight:800;padding:10px 14px;border-radius:6px;text-decoration:none;}
+.skip:focus{top:10px;}
+[id]{scroll-margin-top:calc(var(--navh,58px) + 48px);}
+button.acc-h{width:100%;background:none;border:0;font:inherit;color:inherit;text-align:left;}
+button.acc-h:focus-visible{outline:2px solid #1a3a35;outline-offset:2px;border-radius:4px;}
+.quick-desc{font-size:13px;color:#6b6b6b;margin-bottom:10px;}
+.chart-note{font-size:12px;color:#6b6b6b;margin-top:4px;font-style:italic;}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;}
+  .fi1,.fi2,.fi3{opacity:1!important;}
+}
+
+/* Phones: solid header with its links in a scrolling row, shorter hero, one row of presets */
+@media(max-width:600px){
+  .topnav{flex-wrap:wrap;row-gap:6px;padding:10px 16px 8px;}
+  .topnav .links{display:flex;width:100%;overflow-x:auto;gap:18px;scrollbar-width:none;}
+  .topnav .links::-webkit-scrollbar{display:none;}
+  .topnav .links a{font-size:14px;white-space:nowrap;padding:4px 0;}
+  .hero{padding:22px 16px 18px;}
+  .hero p{font-size:14px;}
+  .examples{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-4px;padding:2px 4px;}
+  .examples::-webkit-scrollbar{display:none;}
+  .examples button{flex-shrink:0;}
+  .rev-row .field{flex-basis:100%;}
+  .rev-result{text-align:left;padding:4px 0 0;}
+}
+
+/* Touch screens: ± outside the typing area, and 44px tap targets */
+@media (pointer:coarse){
+  .iw{display:flex;gap:6px;}
+  .iw input{flex:1;min-width:0;}
+  .pm{display:flex;position:static;transform:none;width:44px;height:auto;min-height:44px;flex-shrink:0;}
+  .reset-btn,.examples button,.cbtn,.hist-clear,.c-del,.seg button{min-height:44px;}
+  .seg button{min-width:44px;}
+  .hist button{min-height:44px;}
+  .examples button{padding:8px 12px;}
+  .c-del{width:44px;height:44px;}
+}
+
+/* Batch rows to check, and notes */
+.b-tbl tr.warn td{background:#fff6e0;}
+.b-tbl tr.warn-note td{background:#fff6e0;color:#7a5200;font-size:12px;white-space:normal;text-align:left;border-top:0;padding-top:0;}
+.b-sum span.b-note{background:#fff6e0;border-color:#e8c98a;color:#7a5200;}
+.reset-btn:disabled{opacity:.55;cursor:default;}
+.reset-btn:disabled:hover{background:#f0ede6;color:#555;border-color:#d4cfc6;}
+
+/* Re-check fixes */
+.f-src{margin-top:8px;font-size:12px;}
+#cAdd{margin-top:8px;}
+.right-col .rel{margin-top:0;}
+@media(max-width:600px){.topnav .links{-webkit-mask-image:linear-gradient(to right,#000 82%,transparent);mask-image:linear-gradient(to right,#000 82%,transparent);padding-right:24px;}}
+@media (pointer:coarse){
+  .topnav .links a,.rel a,.site-footer a{display:inline-flex;align-items:center;min-height:44px;}
+  .hist-clear{padding:0 12px;}
+  .site-footer .f-links{flex-wrap:wrap;row-gap:0;}
+}
+
+/* Feedback entry: outlined, one step quieter than the dark action buttons */
+.nl .cbtn{min-height:34px;padding:6px 12px;}
+.fb-btn{background:transparent;color:#1a3a35;border:1.5px solid #1a3a35;gap:5px;}
+.fb-btn:hover{background:#1a3a35;color:#7dffc4;opacity:1;}
+.fb-hint{font-size:12px;color:#6b6b6b;margin-top:6px;line-height:1.5;}
+.fb-hint a{color:#1a3a35;}
+.nl .fb-hint{margin-bottom:0;}
+.f-fbbtn{display:inline-flex;align-items:center;gap:5px;background:none;border:1px solid #2a5a50;border-radius:4px;color:#7dffc4;font-family:'Nunito',sans-serif;font-size:12px;font-weight:700;padding:6px 12px;min-height:34px;cursor:pointer;}
+.f-fbbtn:hover{background:#7dffc4;color:#1a3a35;}
+@media (pointer:coarse){.f-fbbtn{min-height:44px;}}
+
+/* Quick-answer card on guide pages */
+.answer-wrap{max-width:960px;margin:0 auto;padding:0 20px;}
+@media(max-width:800px){.answer-wrap{max-width:560px;}}
+.answer .nb-title{margin-bottom:10px;}
+.answer p{font-size:15px;color:#333;line-height:1.6;margin-bottom:10px;}
+.answer .formula{font-family:'Courier New',monospace;font-size:clamp(15px,2.6vw,20px);font-weight:700;color:#1a3a35;background:#fff;border:2px solid #1a3a35;border-radius:5px;padding:10px 14px;margin:4px 0 12px;overflow-wrap:anywhere;}
+.answer p:last-child{margin-bottom:0;}
+.seo details{background:rgba(125,255,196,0.05);border:1px solid #2a5a50;border-radius:5px;padding:10px 14px;margin:8px 0;}
+.seo summary{cursor:pointer;color:#e8e0d4;font-weight:700;font-size:14px;}
+.seo details p{margin:8px 0 0;}
+@media(max-width:600px){.seo .wk{display:none;}.seo th,.seo td{padding:6px;font-size:13px;}}
+.seo code{overflow-wrap:anywhere;}
+.seo ol,.seo ul{margin:0 0 12px 22px;color:#9bbfb3;font-size:14px;line-height:1.7;}
+.seo li{margin-bottom:4px;}
+
+/* Disclaimer */
+.disc{font-size:12px;color:#6b6b6b;padding:8px;background:#f5f3ee;border-radius:4px;line-height:1.5;}
+
+/* === SEO (on the chalkboard, chalk-colored text) === */
+.seo{max-width:680px;margin:0 auto;padding:40px 20px 16px;color:#c5d8d0;}
+.seo .s-main{font-family:'Sriracha',cursive;font-size:22px;color:#fff;margin-bottom:12px;}
+.seo h2{font-family:'Sriracha',cursive;font-size:18px;color:#e8e0d4;margin-top:28px;margin-bottom:8px;}
+.seo h3{font-size:15px;font-weight:700;color:#b8cfc6;margin-top:18px;margin-bottom:6px;}
+.seo h4{font-size:14px;font-weight:700;color:#9bbfb3;margin-top:14px;margin-bottom:5px;}
+.seo p{font-size:14px;color:#9bbfb3;line-height:1.7;margin-bottom:10px;}
+.seo strong{color:#e8e0d4;}
+.seo p a{color:#7dffc4;text-decoration:underline;text-underline-offset:2px;}
+.seo table{width:100%;border-collapse:collapse;margin:10px 0 18px;font-size:14px;font-variant-numeric:tabular-nums;}
+.seo th,.seo td{padding:7px 10px;border-bottom:1px solid #2a5a50;text-align:right;color:#c5d8d0;}
+.seo th{color:#e8e0d4;font-weight:700;border-bottom-width:2px;}
+.seo th:first-child,.seo td:first-child{text-align:left;}
+.seo code{font-family:'Courier New',monospace;background:rgba(125,255,196,0.1);padding:1px 5px;border-radius:3px;font-size:12px;color:#7dffc4;}
+
+/* === FOOTER === */
+.site-footer{
+  background:#122a26;
+  border-top:3px solid #2a5a50;
+  color:#7ab8a6;padding:24px;text-align:center;font-size:12px;
+}
+.site-footer .fb{
+  font-family:'Sriracha',cursive;font-size:16px;color:#7dffc4;margin-bottom:6px;
+}
+.site-footer a{color:#7ab8a6;text-decoration:none;}
+.site-footer a:hover{color:#7dffc4;}
+.site-footer .f-links{margin-top:8px;display:flex;gap:16px;justify-content:center;font-size:12px;}
+
+/* Anim */
+@keyframes fU{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.fi{animation:fU .3s ease forwards;}.fi1{animation-delay:.05s;opacity:0;}.fi2{animation-delay:.1s;opacity:0;}.fi3{animation-delay:.15s;opacity:0;}
+.hidden{display:none!important;}
+
+/* Breadcrumb + related-links chips (used on inner pages and homepage) */
+.crumb{font-size:12px;color:#7ab8a6;margin-bottom:10px;}
+.crumb a{color:#7dffc4;text-decoration:none;}
+.rel{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+.rel a{padding:5px 10px;border-radius:4px;font-size:12px;font-weight:700;text-decoration:none;border:1px solid;transition:all .12s;}
+.seo .rel a{color:#7dffc4;border-color:#2a5a50;background:rgba(125,255,196,0.06);}
+.seo .rel a:hover{background:#7dffc4;color:#1a3a35;}
+.nb .rel a{color:#1a3a35;border-color:#d4cfc6;background:#f0ede6;}
+.nb .rel a:hover{background:#1a3a35;color:#7dffc4;border-color:#1a3a35;}
+</style>
+</head>
+<body>
+<a class="skip" href="#calculator">Skip to calculator</a>
+<div class="sr-only" id="srStatus" role="status" aria-live="polite"></div>
+
+<!-- NAV -->
+<nav class="topnav">
+  <a class="logo" href="/"><span class="pct">%</span> Percentage Increase Calculator</a>
+  <div class="links">
+    <a href="/">Home</a>
+    <a href="/price-increase-calculator/">Price Increase Calculator</a>
+    <a href="/percentage-gain-calculator/">Percentage Gain Calculator</a>
+    <a href="/percentage-growth-calculator/">Percentage Growth Calculator</a>
+    <a href="/rate-increase-calculator/">Rate Increase Calculator</a>
+    <a href="#calculator">Calculator</a>
+    <a href="#how-it-works">How It Works</a>
+    <a href="#batch">Batch</a>
+    <a href="#chained">Chained</a>
+    <a href="#faq">FAQ</a>
+  </div>
+</nav>
+
+<!-- STICKY -->
+<div class="sticky-r" id="sticky">
+  <span class="sl" id="stL">Raise</span>
+  <span class="sv" id="stV">—</span>
+</div>
+
+<main id="main">
+<!-- HERO -->
+<div class="hero fi" id="calculator" style="position:relative;overflow:hidden;">
+  <span class="hero-deco" style="top:10%;left:5%;transform:rotate(-12deg);">Δ</span>
+  <span class="hero-deco" style="top:20%;right:8%;transform:rotate(8deg);font-size:36px;">%</span>
+  <span class="hero-deco" style="bottom:15%;left:12%;transform:rotate(5deg);font-size:32px;">÷</span>
+  <span class="hero-deco" style="bottom:20%;right:15%;transform:rotate(-5deg);font-size:28px;">×</span>
+  <div class="crumb"><a href="/">Home</a> › Salary Increase Calculator</div>
+  <h1>Salary Increase <span>Calculator</span></h1>
+  <p>Enter your current pay and your new pay to see the raise as a percentage, or enter a raise to see your new salary.</p>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+<!-- CALCULATOR CARD -->
+<div class="nb fi fi1 o-calc">
+  <div class="nb-title tr">Your Raise <span class="tr-acts"><button type="button" class="reset-btn" id="swapBtn" title="Swap original and new values">⇄ Swap</button><button type="button" class="reset-btn" id="resetBtn" title="Clear all fields">↺ Reset</button></span></div>
+
+  <div class="examples" id="scenes">
+    <button data-o="5000" data-n="5400">Monthly $5,000 → $5,400</button>
+    <button data-o="55000" data-n="58300">Yearly $55,000 → $58,300</button>
+    <button data-o="18" data-n="19.8">Hourly $18 → $19.80</button>
+    <button data-o="62000" data-n="70000">Job offer $62,000 → $70,000</button>
+  </div>
+
+  <div class="field">
+    <label for="origVal">Current Salary</label>
+    <div class="iw"><button type="button" class="pm" tabindex="-1" aria-label="Toggle minus sign">±</button><input type="text" inputmode="decimal" id="origVal" aria-describedby="warnOrig" placeholder="e.g. 5,000" data-role="orig"></div>
+    <div class="field-warn" id="warnOrig"></div>
+  </div>
+  <div class="field">
+    <label for="newVal">New Salary</label>
+    <div class="iw"><button type="button" class="pm" tabindex="-1" aria-label="Toggle minus sign">±</button><input type="text" inputmode="decimal" id="newVal" aria-describedby="warnNew" placeholder="e.g. 5,400" data-role="new"></div>
+    <div class="field-warn" id="warnNew"></div>
+  </div>
+  <div class="field">
+    <label for="pctVal">Raise</label>
+    <div class="iw"><button type="button" class="pm" tabindex="-1" aria-label="Toggle minus sign">±</button><input type="text" inputmode="decimal" id="pctVal" aria-describedby="warnPct" placeholder="auto" class="has-suf" data-role="pct"><span class="suf">%</span></div>
+    <div class="field-sub">Fill in any two and the third is worked out for you</div>
+    <div class="field-warn" id="warnPct"></div>
+  </div>
+  <div class="dp-row">
+    <span>Decimal places</span>
+    <div class="seg" id="dpSeg" role="group" aria-label="Decimal places">
+      <button type="button" data-dp="0" aria-pressed="false">0</button><button type="button" data-dp="1" aria-pressed="false">1</button><button type="button" data-dp="2" aria-pressed="false">2</button><button type="button" data-dp="3" aria-pressed="false">3</button><button type="button" data-dp="4" aria-pressed="false">4</button>
+    </div>
+  </div>
+</div>
+
+<!-- RIGHT: RESULT -->
+<div class="right-col">
+<div class="nb result-panel fi fi2">
+  <div class="rbox increase" id="resultBox">
+    <div class="rl" id="resultLabel">Percentage Change</div>
+    <div class="rv" id="resultValue">—</div>
+    <div class="rd" id="resultDiff"></div>
+    <div class="arrow-icon" id="resultArrow">↑</div>
+  </div>
+
+  <div class="nl" id="nlBox">
+    <span id="nlText">Fill in two values to see your result in plain English.</span>
+    <div class="acts">
+      <button class="cbtn" id="copyBtn" style="display:none;">Copy sentence</button>
+      <button class="cbtn" id="copyPct" style="display:none;">Copy %</button>
+      <button class="cbtn" id="shareBtn" style="display:none;">Share link</button>
+      <button type="button" class="cbtn fb-btn" data-feedback-open aria-haspopup="dialog"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/></svg> Give feedback</button>
+    </div>
+  <p class="fb-hint">Report a problem or suggest an improvement. We read every message but can't reply. <a href="/privacy.html#feedback">How feedback is handled</a></p>
+  </div>
+
+  <div class="chart-area" id="chartArea" style="display:none;">
+    <div class="ch-title">Comparison</div>
+    <div class="bar-row">
+      <span class="bar-label">Original</span>
+      <div class="bar-track"><div class="bar-fill orig" id="barOrig"></div></div>
+      <span class="bar-val" id="barOrigV">—</span>
+    </div>
+    <div class="bar-row">
+      <span class="bar-label">New</span>
+      <div class="bar-track"><div class="bar-fill newv" id="barNew"></div></div>
+      <span class="bar-val" id="barNewV">—</span>
+    </div>
+    <div id="chartNote" class="chart-note" style="display:none;"></div>
+  </div>
+
+  <div class="disc">Results update as you type. This tool provides estimates only.</div>
+  <div class="disc" style="margin-top:6px;" data-nosnippet>Need to show someone? Tap Share link. It opens with your numbers already filled in.</div>
+</div>
+
+<!-- HISTORY -->
+<div class="nb fi fi2 hidden" id="histCard">
+  <div class="nb-title tr">Recent Calculations <button type="button" class="hist-clear" id="histClear">Clear</button></div>
+  <ul class="hist" id="histList"></ul>
+  <div class="hist-note">Saved only in this browser. Tap one to load it again.</div>
+</div>
+
+<!-- RELATED -->
+<div class="nb fi fi3">
+  <div class="nb-title">Related Calculators</div>
+  <div class="rel">
+    <a href="/">Percentage Increase Calculator</a>
+<a href="/how-to-calculate-percentage-increase/">How to Calculate Percentage Increase</a>
+<a href="/percentage-gain-calculator/">Percentage Gain Calculator</a>
+<a href="/percentage-growth-calculator/">Percentage Growth Calculator</a>
+<a href="/price-increase-calculator/">Price Increase Calculator</a>
+<a href="/rate-increase-calculator/">Rate Increase Calculator</a>
+  </div>
+</div>
+</div>
+
+<div class="left-col">
+<!-- QUICK CALC -->
+<div class="nb fi fi2">
+  <div class="nb-title tr">Apply a Raise <button type="button" class="reset-btn" id="revReset" title="Clear quick calculator">↺ Reset</button></div>
+  <p class="quick-desc">What does your pay become after a <strong>Y%</strong> raise?</p>
+  <div class="rev-row">
+    <div class="field"><label for="revBase">Current Salary</label><div class="iw"><button type="button" class="pm" tabindex="-1" aria-label="Toggle minus sign">±</button><input type="text" inputmode="decimal" id="revBase" placeholder="e.g. 5000"></div></div>
+    <div class="field"><label for="revPct">Raise</label><div class="iw"><button type="button" class="pm" tabindex="-1" aria-label="Toggle minus sign">±</button><input type="text" inputmode="decimal" id="revPct" placeholder="8" class="has-suf"><span class="suf">%</span></div></div>
+    <div class="rev-result" id="revResult" aria-live="polite">—</div>
+  </div>
+</div>
+
+<!-- STEPS -->
+<div class="nb fi fi3" id="how-it-works">
+  <button type="button" class="acc-h open" id="stepsH" aria-expanded="true" aria-controls="stepsB">
+    <span class="nb-title">Calculation Steps</span>
+    <span class="chevron" aria-hidden="true">▾</span>
+  </button>
+  <div class="acc-b open" id="stepsB">
+    <div class="steps-box">
+      <div class="st">Formula & Steps</div>
+      <pre id="stepsText">Enter two values above to see the step-by-step calculation.</pre>
+    </div>
+    <div class="steps-box xl" id="xlBox" style="display:none;">
+      <div class="st">In Excel or Google Sheets</div>
+      <div class="xl-row"><code id="xlF">=(B2-A2)/ABS(A2)</code><button class="cbtn" id="xlCopy">Copy formula</button></div>
+      <div class="xl-note" id="xlNote"></div>
+    </div>
+  </div>
+</div>
+
+
+</div>
+</div>
+
+<!-- MORE TOOLS -->
+<div class="tools">
+
+<!-- BATCH -->
+<div class="nb" id="batch">
+  <div class="nb-title tr">Batch: Many Changes at Once <span class="tr-acts"><button type="button" class="reset-btn" id="bEx">Example</button><button type="button" class="reset-btn" id="bReset" title="Clear the list">↺ Reset</button></span></div>
+  <p class="tool-desc">Paste one pair per line: original value, then new value. Rows copied from Excel or Google Sheets work as they are, and you can put a name in front of each pair.</p>
+  <textarea id="bIn" rows="6" spellcheck="false" aria-label="Values to compare, one pair per line" placeholder="Rent  1500  1650&#10;Coffee  3.49  4.19&#10;Salary  55000  62000"></textarea>
+  <div id="bOut" style="display:none;">
+    <div class="b-sum" id="bSum" aria-live="polite"></div>
+    <div class="b-wrap"><table class="b-tbl" id="bTbl"><thead><tr><th>#</th><th class="b-lab">Item</th><th>Original</th><th>New</th><th class="b-chg">Change</th><th>% Change</th></tr></thead><tbody id="bBody"></tbody></table></div>
+    <div class="acts"><button class="cbtn" id="bCopy">Copy table</button><button class="cbtn" id="bCsv">Download CSV</button></div>
+  </div>
+</div>
+
+<!-- CHAINED -->
+<div class="nb" id="chained">
+  <div class="nb-title tr">Chained Changes <span class="tr-acts"><button type="button" class="reset-btn" id="cReset" title="Clear all steps">↺ Reset</button></span></div>
+  <p class="tool-desc">Apply several percentage changes one after another, like +20% and then −10%. The total is not the sum of the steps, because each step starts from the new amount. This shows the real result.</p>
+  <div class="c-grid">
+    <div>
+      <div class="field"><label for="cStart">Starting value</label><div class="iw"><button type="button" class="pm" tabindex="-1" aria-label="Toggle minus sign">±</button><input type="text" inputmode="decimal" id="cStart" placeholder="100"></div></div>
+      <div id="cSteps"></div>
+      <button type="button" class="reset-btn" id="cAdd">+ Add step</button>
+    </div>
+    <div class="c-res" id="cRes"></div>
+  </div>
+</div>
+
+</div>
+
+<!-- SEO -->
+<div class="seo" id="faq">
+<h2 class="s-main">How This Salary Increase Calculator Works</h2>
+
+<p>Type your current pay and your new pay, and the salary increase calculator shows the raise as a percentage and as an amount, with the working underneath. It works the same for monthly pay, yearly salary or an hourly rate, as long as both numbers use the same period. If your manager quoted a percentage instead, enter your current pay and the percentage, and the new salary fills in.</p>
+
+<h2>The Salary Increase Formula</h2>
+
+<p>Raise percentage = (New salary − Current salary) ÷ Current salary × 100.</p>
+
+<p>The top part is the size of the raise in money. Dividing by your current pay turns it into a share of what you earned before, and multiplying by 100 makes it a percentage.</p>
+
+<h3>Example: $5,000 a month to $5,400 a month</h3>
+
+<p>Your monthly pay goes from $5,000 to $5,400. The raise is 5,400 − 5,000 = $400. Divide by the old pay: 400 ÷ 5,000 = 0.08. Multiply by 100 and you get 8%. Over a year that is $400 × 12 = $4,800 more, on a salary that was $60,000.</p>
+
+<h2>Working the Other Way: Your Pay After a Raise</h2>
+
+<p>If you know the percentage and want the new figure, multiply your current pay by 1 plus the raise as a decimal:</p>
+
+<p>New salary = Current salary × (1 + Raise ÷ 100).</p>
+
+<p>An 8% raise on $5,000 a month: 5,000 × 1.08 = $5,400. The "Apply a Raise" box above does this in one step, and the salary increase calculator does it too if you fill in the current salary and the raise and leave the new salary empty.</p>
+
+<h3>Finding your old pay from the new one</h3>
+
+<p>Sometimes you only see the new number on a payslip. Divide it by 1 plus the raise: $5,400 ÷ 1.08 = $5,000. Taking 8% off $5,400 instead gives $4,968, which is wrong, because the 8% was worked out on the old salary.</p>
+
+<h2>More Worked Examples</h2>
+
+<table>
+<thead><tr><th>Situation</th><th>Before</th><th>After</th><th>Raise</th></tr></thead>
+<tbody>
+<tr><td>Monthly pay</td><td>$5,000</td><td>$5,400</td><td>8%</td></tr>
+<tr><td>Yearly salary</td><td>$55,000</td><td>$58,300</td><td>6%</td></tr>
+<tr><td>Hourly rate</td><td>$18.00</td><td>$19.80</td><td>10%</td></tr>
+<tr><td>New job offer</td><td>$62,000</td><td>$70,000</td><td>12.90%</td></tr>
+</tbody>
+</table>
+
+<p>Each row is a preset in the salary increase calculator above, so one click shows the full working.</p>
+
+<h2>Is My Raise Keeping Up with Inflation?</h2>
+
+<p>A raise only makes you better off if it beats the rise in prices. To compare, divide 1 plus your raise by 1 plus inflation and subtract 1. An 8% raise in a year with 3% inflation is 1.08 ÷ 1.03 − 1 ≈ 4.85% in real terms. A 3% raise in that same year leaves you roughly where you were.</p>
+
+<h2>Monthly, Yearly and Hourly Pay</h2>
+
+<p>The percentage is the same whichever period you use, as long as both numbers match. $5,000 → $5,400 a month and $60,000 → $64,800 a year both give 8%. Mixing them, for example an old monthly figure against a new yearly one, is the most common reason a result looks absurd. For hourly pay at 40 hours a week, multiply by 2,080 to get a rough yearly figure.</p>
+
+<h2>Several Raises Over the Years</h2>
+
+<p>Raises compound: a 5% raise followed by another 5% raise is 10.25% in total, not 10%, and a single calculation covers only one raise. Use the <a href="#chained">Chained Changes</a> tool on this page to stack several years of raises and see the real total.</p>
+<p>Working with plain numbers instead? The <a href="/">main calculator</a> on our homepage takes any two values, and adds batch lists and chained changes.</p>
+
+<h2>Frequently Asked Questions</h2>
+<h3>How do I calculate my salary increase percentage?</h3>
+<p>Subtract your old salary from your new salary, divide by the old salary, and multiply by 100. Going from $5,000 to $5,400 a month is 400 ÷ 5,000 × 100 = 8%.</p>
+
+<h3>How much is an 8% raise on $5,000?</h3>
+<p>$5,000 × 0.08 = $400, so the new pay is $5,400. On a yearly basis that is $4,800 more.</p>
+
+<h3>How do I find my salary before a raise?</h3>
+<p>Divide the new salary by 1 plus the raise as a decimal. After an 8% raise to $5,400, the old salary was 5,400 ÷ 1.08 = $5,000.</p>
+
+<h3>Does the salary increase calculator work for hourly pay?</h3>
+<p>Yes. Enter the old and new hourly rate; the percentage is the same as for the yearly equivalent, as long as your hours stay the same.</p>
+
+<h3>Can the salary increase calculator show a pay cut?</h3>
+<p>Yes. If the new salary is lower, the result turns red and is labelled a pay cut. Going from $5,000 to $4,600 a month is an 8% pay cut.</p>
+
+<h3>Is the raise before or after tax?</h3>
+<p>Use the same basis for both numbers. If you enter gross pay, you get the gross raise. Take-home pay can rise by a slightly different percentage because of tax brackets and deductions.</p>
+
+<h2>More Percentage Calculators</h2>
+<div class="rel">
+<a href="/">Percentage Increase Calculator</a>
+<a href="/how-to-calculate-percentage-increase/">How to Calculate Percentage Increase</a>
+<a href="/percentage-gain-calculator/">Percentage Gain Calculator</a>
+<a href="/percentage-growth-calculator/">Percentage Growth Calculator</a>
+<a href="/price-increase-calculator/">Price Increase Calculator</a>
+<a href="/rate-increase-calculator/">Rate Increase Calculator</a>
+</div>
+</div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="fb">Percentage Increase Calculator</div>
+  Free tool, not financial advice. Results are for informational purposes only.
+  <div class="f-links">
+    <a href="/">Home</a>
+    <a href="#calculator">Calculator</a>
+    <a href="#how-it-works">How It Works</a>
+    <a href="#faq">FAQ</a>
+  </div>
+  <div class="f-links" style="margin-top:6px;">
+    <a href="/privacy.html">Privacy Policy</a>
+    <a href="/terms.html">Terms of Service</a>
+    <a href="/cookie-policy.html">Cookie Policy</a>
+  </div>
+  <div class="f-links f-fb"><button type="button" class="f-fbbtn" data-feedback-open aria-haspopup="dialog"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/></svg> Give feedback</button></div>
+  <div class="f-src">Open source on <a href="https://github.com/wsmhj/PercentageIncreaseCalculator" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+
+<script src="/feedback-widget.js" data-feedback-manual data-feedback-lang="en" defer></script>
+<script src="/feedback-skin.js" defer></script>
+<script>window.PAGE_TERMS={"inc":"raise","dec":"pay cut","incLabel":"Salary Increase","decLabel":"Salary Decrease"};</script>
+<script>
+// ===== STATE =====
+let lastSolved = null; // the field the calculator filled in itself ('orig' | 'new' | 'pct')
+let snap = null;       // values before the user started overwriting a calculated field
+let cur = null;        // current result {o,n,p,s}
+let skipSave = false;  // presets, shared links and history restores don't go into history
+let _ht = null;
+
+const $=id=>document.getElementById(id);
+// Events go to the analytics script (PVUV.ai) as a few small, flat fields
+const slug=v=>String(v).toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'').slice(0,100)||'x';
+function track(name,params){
+  try{
+    const x=params||{},p={feature_id:name};
+    if(x.mode)p.status=x.mode;
+    if(x.dp!==undefined)p.status='dp'+x.dp;
+    if(x.method)p.source=x.method;
+    if(x.card)p.source=x.card;
+    if(x.preset)p.source=slug(x.preset);
+    if(typeof x.rows==='number')p.result_count=x.rows;
+    if(typeof x.steps==='number')p.result_count=x.steps;
+    if(window.wa)wa('feature_success',p);
+  }catch(e){}
+}
+const T=Object.assign({inc:'increase',dec:'decrease',incLabel:'Percentage Increase',decLabel:'Percentage Decrease'},window.PAGE_TERMS||{});
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ===== NUMBERS =====
+// Accepts what people paste: $1,200 / 15% / −3.5 / +5 / (1,200) / 1.234,56 / 3,50 / 74.99 USD / 1e3
+function clean(s){
+  let c=String(s).trim().replace(/[−–]/g,'-').replace(/\b(usd|eur|gbp|cad|aud|nzd|inr|jpy|cny|rmb|chf)\b/gi,'').replace(/[\s$€£¥₹%']/g,'');
+  let neg=false;
+  if(/^\(.*\)$/.test(c)){neg=true;c=c.slice(1,-1);}
+  if(/^[+-]?\d{1,3}(\.\d{3})+,\d+$/.test(c))c=c.replace(/\./g,'').replace(',','.'); // 1.234,56
+  else if(/^[+-]?\d+,\d{1,2}$/.test(c))c=c.replace(',','.');                        // 3,50
+  else c=c.replace(/,/g,'');
+  if(c[0]==='+')c=c.slice(1);
+  return neg&&c[0]!=='-'?'-'+c:c;
+}
+function pn(s){
+  const c=clean(s);
+  if(!/^-?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(c))return NaN;
+  const v=parseFloat(c);
+  return isFinite(v)?v:NaN;
+}
+function isNum(s){return !isNaN(pn(s));}
+function symOf(){for(const r of arguments){const m=String(r).match(/[$€£¥₹]/);if(m)return m[0];}return '';}
+
+let DP=2;
+try{const d=parseInt(localStorage.getItem('pic_dp'),10);if(d>=0&&d<=4)DP=d;}catch(e){}
+function rdTo(n,d){const f=Math.pow(10,d);return Math.round(n*f)/f;}
+function rd(n){return rdTo(n,DP);}
+// Rounded to the chosen decimal places, but a non-zero value is never shown as 0
+function fmD(n,d){
+  if(!isFinite(n))return '—';
+  const r=rdTo(n,d);
+  if(r===0&&n!==0)return n.toLocaleString('en-US',{maximumSignificantDigits:3});
+  if(r===0)return '0';
+  if(Number.isInteger(r))return r.toLocaleString('en-US');
+  return r.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+}
+function fm(n){return fmD(n,DP);}
+const plain=n=>n!==0&&Math.abs(n)<1e-15?n.toExponential():n.toLocaleString('en-US',{useGrouping:false,maximumFractionDigits:20}); // exponent only for extremely small values
+const sig=n=>Number(n.toPrecision(12));
+const money=(n,s)=>s?(n<0?'-':'')+s+fm(Math.abs(n)):fm(n);
+const signed=(n,s)=>(n>0?'+':n<0?'-':'')+(s||'')+fm(Math.abs(n));
+// Two numbers formatted with just enough decimals to tell them apart
+function fmPair(a,b){for(let d=DP;d<=8;d++){const x=fmD(a,d),y=fmD(b,d);if(x!==y)return [x,y];}return [fmD(a,DP),fmD(b,DP)];}
+
+// Percentage math always measures against |original|, so negative bases move the right way
+const applyPct=(o,p)=>o+Math.abs(o)*p/100;
+function origFrom(n,p){
+  const a=n/(1+p/100);if(isFinite(a)&&a>0)return a;   // positive original
+  const b=n/(1-p/100);if(isFinite(b)&&b<0)return b;   // negative original
+  return NaN;
+}
+
+const warnFor={warnOrig:'origVal',warnNew:'newVal',warnPct:'pctVal'};
+let _sw=null; // warnings have their own announcement timer (clearing the result must not cancel it)
+let _we=null;
+function clearWarnings(){clearTimeout(_sw);clearTimeout(_we);Object.keys(warnFor).forEach(id=>{const el=$(id);el.style.display='none';el.textContent='';el.removeAttribute('data-active');$(warnFor[id]).removeAttribute('aria-invalid');});}
+function showWarn(id,msg){const el=$(id);el.textContent='⚠ '+msg;el.style.display='block';el.setAttribute('data-active','1');$(warnFor[id]).setAttribute('aria-invalid','true');clearTimeout(_sw);_sw=setTimeout(()=>{$('srStatus').textContent=msg;},900);
+  const code=/0 \(|from 0|is 0/.test(msg)?'zero_original':/No original/.test(msg)?'no_original':'invalid_number';
+  clearTimeout(_we);_we=setTimeout(()=>{if(window.wa)wa('feature_error',{feature_id:'calculate',error_code:code});},1500);}
+
+// ===== MAIN CALCULATOR =====
+const roleToId={orig:'origVal',new:'newVal',pct:'pctVal'};
+function calc(role){
+  clearWarnings();
+  const oRaw=$('origVal').value.trim();
+  const nRaw=$('newVal').value.trim();
+  const pRaw=$('pctVal').value.trim();
+
+  const typing=v=>/^([-+.]|-\.)$/.test(v); // a sign or dot on its own: still typing
+  let hasError=false;
+  if(oRaw!==''&&!typing(oRaw)&&!isNum(oRaw)){showWarn('warnOrig','Please enter a valid number');hasError=true;}
+  if(nRaw!==''&&!typing(nRaw)&&!isNum(nRaw)){showWarn('warnNew','Please enter a valid number');hasError=true;}
+  if(pRaw!==''&&!typing(pRaw)&&!isNum(pRaw)){showWarn('warnPct','Please enter a valid number');hasError=true;}
+  if(hasError){clearResult();updateReverse();return;}
+
+  const filled=['orig','new','pct'].filter(r=>{const v=$(roleToId[r]).value.trim();return v!==''&&!typing(v);});
+  if(filled.length<2){clearResult();updateReverse();return;}
+
+  // Which field to work out:
+  // - two filled: the empty one
+  // - three filled: the one the calculator filled before, unless that is the one being typed in;
+  //   then its partner (typing a % recalculates the new value, typing a new value recalculates the %)
+  let solve;
+  if(filled.length===2)solve=['orig','new','pct'].find(r=>!filled.includes(r));
+  else if(lastSolved&&lastSolved!==role)solve=lastSolved;
+  else solve=role==='pct'?'new':'pct';
+
+  const s=symOf(oRaw,nRaw);
+  let orig,newv,pct;
+  if(solve==='pct'){
+    orig=pn(oRaw);newv=pn(nRaw);
+    if(orig===0){showWarn('warnOrig','Cannot calculate: the original value is 0, and a change from 0 has no percentage');clearResult();updateReverse();return;}
+    pct=(newv-orig)/Math.abs(orig)*100;
+  }else if(solve==='new'){
+    orig=pn(oRaw);pct=pn(pRaw);newv=applyPct(orig,pct);
+  }else{
+    newv=pn(nRaw);pct=pn(pRaw);orig=origFrom(newv,pct);
+    if(isNaN(orig)){showWarn('warnPct','No original value gives this new value with this percentage');clearResult();updateReverse();return;}
+  }
+
+  lastSolved=solve;
+  const box=$(roleToId[solve]);
+  if(!(solve===role&&document.activeElement===box)){
+    // written without thousands commas, so backspacing "1,150" can't turn into the decimal "1,15"
+    if(solve==='pct')box.value=fm(pct).replace(/,/g,'');
+    if(solve==='new')box.value=money(newv,s).replace(/,/g,'');
+    if(solve==='orig')box.value=money(orig,s).replace(/,/g,'');
+  }
+
+  updateResult(orig,newv,pct,s);
+  updateReverse();
+}
+
+const stDefault=$('stL').textContent;
+let _sr=null;
+function announce(msg,now){clearTimeout(_sr);_sr=setTimeout(()=>{$('srStatus').textContent=msg;},now?0:900);}
+
+function updateResult(orig,newv,pct,s){
+  const shown=fm(pct);
+  const isInc=pct>=0,same=newv===orig;
+  const diff=newv-orig;
+  $('resultBox').className='rbox '+(isInc?'increase':'decrease');
+  $('resultLabel').textContent=same?'No Change':isInc?T.incLabel:T.decLabel;
+  $('resultValue').textContent=same?'0%':(isInc?'+':'')+shown+'%';
+  $('resultDiff').textContent='Difference: '+signed(diff,s);
+  $('resultArrow').textContent=isInc?'↑':'↓';
+  if(lastSolved==='new'){$('stL').textContent='New value';$('stV').textContent=money(newv,s);}
+  else if(lastSolved==='orig'){$('stL').textContent='Original';$('stV').textContent=money(orig,s);}
+  else{$('stL').textContent=stDefault;$('stV').textContent=(isInc?'+':'')+shown+'%';}
+
+  const pctTxt=fm(Math.abs(pct));
+  // "an" before numbers said with a vowel sound: 8, 11, 18, 80–89, 800…, 11,000, 18,000
+  const article=/^8|^1[18](\.|%|$)|^1[18],\d{3}(\.|$)/.test(pctTxt)?'an':'a';
+  const nlStr=same?`${money(newv,s)} is the same as ${money(orig,s)}: no change.`:`${money(newv,s)} is ${article} ${pctTxt}% ${isInc?T.inc:T.dec} from ${money(orig,s)}.`;
+  $('nlText').textContent=nlStr;$('nlText').style.fontWeight='700';
+  $('copyBtn').dataset.text=nlStr;
+  ['copyBtn','copyPct','shareBtn'].forEach(id=>{$(id).style.display='';});
+  showFormula();
+  announce(nlStr);
+  cur={o:orig,n:newv,p:pct,s};
+  scheduleSave();
+
+  $('chartArea').style.display='';
+  const mx=Math.max(Math.abs(orig),Math.abs(newv))||1;
+  $('barOrig').style.width=(Math.abs(orig)/mx*100).toFixed(1)+'%';
+  $('barNew').style.width=(Math.abs(newv)/mx*100).toFixed(1)+'%';
+  $('barNew').className='bar-fill '+(isInc?'newv':'decr');
+  $('barOrigV').textContent=money(orig,s);
+  $('barNewV').textContent=money(newv,s);
+
+  const cn=$('chartNote');
+  if(orig<0||newv<0){cn.textContent='Note: bars show absolute values. With negative numbers, a shorter bar may represent a larger value on the number line.';cn.style.display='block';}
+  else{cn.style.display='none';}
+
+  const ratio=diff/Math.abs(orig);
+  $('stepsText').innerHTML=
+    `<span class="hl">Formula:</span> ((New − Original) / |Original|) × 100%\n\n`+
+    `<span class="hl">Step 1:</span> Difference = ${fm(newv)} − ${fm(orig)} = ${fm(diff)}\n\n`+
+    `<span class="hl">Step 2:</span> Divide by original = ${fm(diff)} / ${fm(Math.abs(orig))} = ${fmD(ratio,Math.max(DP+2,4)).replace(/,/g,'')}\n\n`+
+    `<span class="hl">Step 3:</span> Multiply by 100 = ${shown}%\n\n`+
+    `<span class="hl">Result:</span> ${fm(Math.abs(pct))}% ${isInc?T.inc:T.dec}`;
+}
+
+function showFormula(){
+  const f={
+    pct:['=(B2-A2)/ABS(A2)','Original in A2, new value in B2. Format the result cell as Percentage. ABS keeps the sign right when the original is negative.'],
+    new:['=A2+ABS(A2)*C2','Original in A2, percentage in C2 (type it as 15%). Gives the new value, also for negative originals.'],
+    orig:['=B2/(1+C2)','New value in B2, percentage in C2 (type it as 15%). Gives the original value when it is positive.']
+  }[lastSolved||'pct'];
+  $('xlF').textContent=f[0];$('xlNote').textContent=f[1];
+  $('xlBox').style.display='';
+}
+
+function clearResult(){
+  $('resultBox').className='rbox increase';
+  $('resultLabel').textContent='Percentage Change';
+  $('resultValue').textContent='—';
+  $('resultDiff').textContent='';
+  $('resultArrow').textContent='↑';
+  $('stL').textContent=stDefault;$('stV').textContent='—';
+  $('nlText').textContent='Fill in two values to see your result in plain English.';
+  $('nlText').style.fontWeight='';
+  ['copyBtn','copyPct','shareBtn','xlBox','chartArea','chartNote'].forEach(id=>{$(id).style.display='none';});
+  cur=null;clearTimeout(_ht);clearTimeout(_sr);
+  $('stepsText').textContent='Enter two values above to see the step-by-step calculation.';
+}
+
+function updateReverse(){
+  const bRaw=$('revBase').value.trim();const pRaw=$('revPct').value.trim();
+  if(bRaw&&pRaw&&isNum(bRaw)&&isNum(pRaw)){
+    const p=pn(pRaw),s=symOf(bRaw);
+    $('revResult').textContent=money(applyPct(pn(bRaw),p),s);
+    $('revResult').style.color=p>=0?'#0d6b3e':'#b91c1c';
+  }else{$('revResult').textContent='—';$('revResult').style.color='#0d6b3e';}
+}
+
+// Debounce
+let _dt=null;
+function calcD(role){clearTimeout(_dt);_dt=setTimeout(()=>calc(role),50);}
+
+// Wire inputs
+['origVal','newVal','pctVal'].forEach(id=>{
+  $(id).addEventListener('input',()=>{
+    const role=$(id).dataset.role;
+    skipSave=false;
+    if(role===lastSolved){
+      // the user is overwriting a calculated value: remember the numbers they had typed
+      if(!snap||snap.role!==role)snap={role,o:$('origVal').value,n:$('newVal').value,p:$('pctVal').value};
+      lastSolved=null;
+    }else if(snap&&snap.role!==role)snap=null;
+    if($(id).value.trim()===''){
+      if(snap&&snap.role===role){
+        // emptied the calculated field again: put their own numbers back and recalculate it
+        $('origVal').value=snap.o;$('newVal').value=snap.n;$('pctVal').value=snap.p;$(id).value='';
+        snap=null;lastSolved=null;
+      }else if(lastSolved){
+        $(roleToId[lastSolved]).value='';lastSolved=null;
+      }
+    }
+    calcD(role);
+  });
+  $(id).addEventListener('blur',()=>{if($(id).value.trim()==='')calc();});
+});
+let _rt=null;
+['revBase','revPct'].forEach(id=>$(id).addEventListener('input',()=>{clearTimeout(_rt);_rt=setTimeout(updateReverse,50);}));
+
+// Fill original + new and solve the percentage
+const str=x=>typeof x==='number'?plain(x):String(x);
+function setPair(o,n,skip){
+  skipSave=!!skip;
+  $('origVal').value=str(o);
+  $('newVal').value=str(n);
+  $('pctVal').value='';
+  lastSolved=null;snap=null;
+  calc();
+}
+
+// Scenarios
+document.querySelectorAll('#scenes button').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    setPair(btn.dataset.o,btn.dataset.n,true);
+    track('preset_click',{preset:btn.textContent.trim()});
+  });
+});
+
+// Copy
+function copyText(text,btn,label,done){
+  const ok=()=>{btn.textContent=done;btn.classList.add('copied');announce(done.replace(' ✓',''),true);setTimeout(()=>{btn.textContent=label;btn.classList.remove('copied');},1500);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(ok).catch(()=>{fbCopy(text);ok();});
+  }else{fbCopy(text);ok();}
+}
+$('copyBtn').addEventListener('click',()=>{
+  commitCur();
+  copyText($('copyBtn').dataset.text,$('copyBtn'),'Copy sentence','Copied ✓');
+  track('copy_result');
+});
+function fbCopy(t){const ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;left:-9999px';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);}
+
+// Share link: ?from=<original>&to=<new> reopens the same calculation
+function shareUrl(){
+  const u=new URL(location.pathname,location.origin);
+  u.searchParams.set('from',plain(sig(cur.o)));
+  u.searchParams.set('to',plain(sig(cur.n)));
+  if(cur.s)u.searchParams.set('cur',cur.s);
+  return u.toString();
+}
+$('shareBtn').addEventListener('click',()=>{
+  if(!cur)return;
+  commitCur();
+  const url=shareUrl();
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){
+    navigator.share({title:document.title,text:$('copyBtn').dataset.text,url}).then(()=>track('share_link',{method:'native'})).catch(()=>{});
+    return;
+  }
+  copyText(url,$('shareBtn'),'Share link','Link copied ✓');
+  track('share_link',{method:'copy'});
+});
+
+// History: last 10 results, kept in this browser only
+const HKEY='pic_history';
+function hLoad(){try{const a=JSON.parse(localStorage.getItem(HKEY)||'[]');return Array.isArray(a)?a.filter(x=>x&&isFinite(x.o)&&isFinite(x.n)&&isFinite(x.p)&&x.o!==0):[];}catch(e){return [];}}
+function hSave(a){try{localStorage.setItem(HKEY,JSON.stringify(a));}catch(e){}}
+function commitCur(){
+  clearTimeout(_ht);
+  if(!cur||skipSave)return;
+  const o=sig(cur.o),n=sig(cur.n);
+  let a=hLoad();
+  if(a[0]&&a[0].o===o&&a[0].n===n)return;
+  a=a.filter(x=>!(x.o===o&&x.n===n));
+  a.unshift({o,n,p:sig(cur.p),s:cur.s||'',t:Date.now()});
+  hSave(a.slice(0,10));
+  renderHist();
+  track('calculate',{mode:lastSolved||'pct'});
+}
+function scheduleSave(){clearTimeout(_ht);_ht=setTimeout(commitCur,1500);}
+function renderHist(){
+  const a=hLoad(),list=$('histList');
+  $('histCard').classList.toggle('hidden',!a.length);
+  list.innerHTML='';
+  a.forEach(x=>{
+    const up=x.p>=0,li=document.createElement('li'),b=document.createElement('button');
+    const s=['$','€','£','¥','₹'].includes(x.s)?x.s:'';
+    b.type='button';
+    b.innerHTML=`<span class="hv">${money(x.o,s)} → ${money(x.n,s)}</span><span class="hp ${up?'up':'down'}">${up?'+':''}${fm(x.p)}%</span>`;
+    b.addEventListener('click',()=>{
+      setPair(s?s+plain(x.o):x.o,s?s+plain(x.n):x.n,true);
+      const box=$('resultBox').getBoundingClientRect();
+      if(box.top<90||box.bottom>innerHeight)$('resultBox').scrollIntoView({block:'center',behavior:reduceMotion?'auto':'smooth'});
+      track('history_restore');
+    });
+    li.appendChild(b);list.appendChild(li);
+  });
+}
+// Reset: keep the finished result in history, then start a fresh calculation
+$('resetBtn').addEventListener('click',()=>{
+  commitCur();
+  ['origVal','newVal','pctVal'].forEach(id=>{$(id).value='';});
+  lastSolved=null;snap=null;skipSave=false;
+  calc();
+  $('origVal').focus();
+  track('reset',{card:'main'});
+});
+$('revReset').addEventListener('click',()=>{
+  $('revBase').value='';$('revPct').value='';
+  updateReverse();
+  $('revBase').focus();
+  track('reset',{card:'quick'});
+});
+$('histClear').addEventListener('click',()=>{hSave([]);renderHist();announce('History cleared',true);track('history_clear');});
+window.addEventListener('pagehide',commitCur);
+
+// Accordion
+$('stepsH').addEventListener('click',()=>{
+  const open=$('stepsB').classList.toggle('open');
+  $('stepsB').inert=!open; // keep the hidden formula button out of the Tab order
+  $('stepsH').classList.toggle('open',open);
+  $('stepsH').setAttribute('aria-expanded',String(open));
+});
+
+// Sticky result bar, sitting right under the header (the header is taller on phones)
+function setNavH(){document.documentElement.style.setProperty('--navh',document.querySelector('.topnav').offsetHeight+'px');}
+setNavH();addEventListener('resize',setNavH);
+new IntersectionObserver(([e])=>{$('sticky').classList.toggle('show',!e.isIntersecting);},{threshold:0}).observe(document.querySelector('.hero'));
+
+// ===== DECIMAL PLACES =====
+function setDP(d,save){
+  DP=d;
+  if(save){try{localStorage.setItem('pic_dp',String(d));}catch(e){}}
+  document.querySelectorAll('#dpSeg button').forEach(b=>{const on=+b.dataset.dp===d;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
+}
+document.querySelectorAll('#dpSeg button').forEach(b=>b.addEventListener('click',()=>{
+  setDP(+b.dataset.dp,true);
+  calc();renderHist();runBatch();runChain();
+  track('decimals',{dp:DP});
+}));
+setDP(DP);
+
+// ± toggle on touch screens
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.pm');if(!b)return;
+  const inp=b.parentElement.querySelector('input');
+  const v=inp.value.trim().replace(/^[+−–]/,m=>m==='+'?'':'-');
+  inp.value=v.startsWith('-')?v.slice(1):'-'+v;
+  inp.dispatchEvent(new Event('input',{bubbles:true}));
+  inp.focus();
+});
+
+// Swap original and new
+$('swapBtn').addEventListener('click',()=>{
+  const o=$('origVal').value;
+  $('origVal').value=$('newVal').value;$('newVal').value=o;
+  $('pctVal').value='';
+  lastSolved=null;snap=null;skipSave=false;
+  calc();
+  track('swap');
+});
+
+// Copy just the percentage, and the spreadsheet formula
+$('copyPct').addEventListener('click',()=>{
+  if(!cur)return;
+  commitCur();
+  copyText((cur.p<0?'-':'')+fm(Math.abs(cur.p)).replace(/,/g,'')+'%',$('copyPct'),'Copy %','Copied ✓');
+  track('copy_percent');
+});
+$('xlCopy').addEventListener('click',()=>{
+  copyText($('xlF').textContent,$('xlCopy'),'Copy formula','Copied ✓');
+  track('copy_formula');
+});
+
+// ===== BATCH =====
+const BMAX=500;
+const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// A line is "[name] original new". Separators: tabs, semicolons, spaces, or commas.
+function batchLine(t){
+  let parts,mode='ws';
+  if(t.includes('\t')){parts=t.split('\t');mode='tab';}
+  else if(t.includes(';')){parts=t.split(';');mode='semi';}
+  else{
+    parts=t.split(/\s+/);
+    if(parts.filter(isNum).length<2){parts=t.split(/,\s+/);mode='comma';}
+    if(parts.filter(isNum).length<2){
+      parts=t.split(',');mode='comma';
+      if(parts.filter(isNum).length>2)return {label:'',line:t,bad:'Unclear separators. Put a tab, space or semicolon between the two values'};
+    }
+  }
+  parts=parts.map(x=>x.trim()).filter(x=>x!=='');
+  if(mode==='ws')parts=parts.map(x=>x.replace(/[,;]+$/,''));
+  const nums=[],raw=[];let i=parts.length-1;
+  while(i>=0&&nums.length<2&&isNum(parts[i])){nums.unshift(pn(parts[i]));raw.unshift(parts[i]);i--;}
+  const label=parts.slice(0,i+1).join(' ').replace(/[\s,;:]+$/,'');
+  if(nums.length<2)return {label:parts.filter(x=>!isNum(x)).join(' '),line:t,bad:'Needs two numbers'};
+  if(nums[0]===0)return {label,line:t,bad:'Original is 0'};
+  const r={label,o:nums[0],n:nums[1],p:(nums[1]-nums[0])/Math.abs(nums[0])*100,s:symOf(raw[0],raw[1])};
+  // "Model 3 35000": a short whole number right after a name is probably part of the name
+  if(mode==='ws'&&label&&/^\d{1,2}$/.test(raw[0])&&Math.abs(r.p)>500)
+    r.warn=`Check this row: is "${raw[0]}" part of the name? If so, a value is missing`;
+  return r;
+}
+let bRows=[],bHeader='',bCut=0,_bt=null,_bc=null;
+const median=a=>{const b=a.slice().sort((x,y)=>x-y),m=b.length>>1;return b.length%2?b[m]:(b[m-1]+b[m])/2;};
+function runBatch(){
+  const all=$('bIn').value.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
+  bHeader='';
+  if(all.length&&batchLine(all[0]).bad==='Needs two numbers')bHeader=all.shift(); // first line without two values is a header
+  bCut=Math.max(0,all.length-BMAX);
+  bRows=all.slice(0,BMAX).map(batchLine);
+  if(!bRows.length&&!bHeader){$('bOut').style.display='none';return;}
+  $('bOut').style.display='';
+  const hasLabel=bRows.some(r=>r.label);
+  $('bTbl').classList.toggle('nolabel',!hasLabel);
+  $('bBody').innerHTML=bRows.map((r,k)=>r.bad
+    ?`<tr class="bad"><td>${k+1}</td><td class="b-lab">${esc(r.label)}</td><td colspan="4">${esc(r.bad)}: ${esc(r.line)}</td></tr>`
+    :`<tr${r.warn?' class="warn"':''}><td>${k+1}</td><td class="b-lab">${esc(r.label)}</td><td>${money(r.o,r.s)}</td><td>${money(r.n,r.s)}</td><td class="b-chg">${signed(r.n-r.o,r.s)}</td><td class="${r.p>=0?'up':'down'}">${r.p>=0?'+':''}${fm(r.p)}%</td></tr>`+
+     (r.warn?`<tr class="warn-note"><td></td><td colspan="5">${esc(r.warn)}</td></tr>`:'')).join('');
+  const ok=bRows.filter(r=>!r.bad&&!r.warn);
+  const notes=[];
+  if(bHeader)notes.push(`Header row skipped: ${esc(bHeader.replace(/\t/g,' | ').slice(0,60))}`);
+  const nBad=bRows.filter(r=>r.bad).length,nWarn=bRows.filter(r=>r.warn).length;
+  if(nBad)notes.push(`${nBad} row${nBad>1?'s':''} could not be read`);
+  if(nWarn)notes.push(`${nWarn} row${nWarn>1?'s':''} to check, left out of the totals`);
+  if(bCut)notes.push(`Only the first ${BMAX} rows are calculated (${bCut} more not shown)`);
+  let h='';
+  if(ok.length){
+    const so=ok.reduce((a,r)=>a+r.o,0),sn=ok.reduce((a,r)=>a+r.n,0);
+    const hi=ok.reduce((a,r)=>r.p>a.p?r:a),lo=ok.reduce((a,r)=>r.p<a.p?r:a);
+    const name=r=>r.label?esc(r.label):'row '+(bRows.indexOf(r)+1);
+    const sg=x=>(x>0?'+':'')+fm(x);
+    h+=`<span><b>${ok.length}</b> row${ok.length>1?'s':''}</span>`;
+    if(so!==0)h+=`<span>Total ${fm(so)} → ${fm(sn)} <b>${sg((sn-so)/Math.abs(so)*100)}%</b></span>`;
+    if(ok.length>1)h+=`<span>Median change <b>${sg(median(ok.map(r=>r.p)))}%</b></span><span>Largest: ${name(hi)} <b>${sg(hi.p)}%</b></span><span>Smallest: ${name(lo)} <b>${sg(lo.p)}%</b></span>`;
+  }else h+='<span>No rows with two numbers yet</span>';
+  notes.forEach(n=>{h+=`<span class="b-note">${n}</span>`;});
+  $('bSum').innerHTML=h;
+  if(ok.length){clearTimeout(_bc);_bc=setTimeout(()=>track('batch_calculate',{rows:ok.length}),1500);}
+}
+// Exports keep full precision (the decimal-places setting only changes what is shown)
+function batchTable(sep){
+  const hasLabel=bRows.some(r=>r.label),hasNote=bRows.some(r=>r.bad||r.warn);
+  const safe=x=>/^[=+\-@\t\r]/.test(x)?"'"+x:x; // stop spreadsheets running a name as a formula
+  const q=x=>sep===','&&/[",\n]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x;
+  const cell=x=>q(safe(String(x)));
+  const head=(hasLabel?['Item']:[]).concat(['Original','New','Change','Percent change'],hasNote?['Note']:[]);
+  const rows=bRows.map(r=>(hasLabel?[cell(r.label)]:[]).concat(
+    r.bad?['','','','']:[plain(sig(r.o)),plain(sig(r.n)),plain(sig(r.n-r.o)),plain(rdTo(r.p,6))+'%'],
+    hasNote?[cell(r.bad||r.warn||'')]:[]));
+  return [head.map(cell)].concat(rows).map(r=>r.join(sep)).join('\n');
+}
+$('bIn').addEventListener('input',()=>{clearTimeout(_bt);_bt=setTimeout(runBatch,150);});
+$('bEx').addEventListener('click',()=>{
+  $('bIn').value='Item\tOld\tNew\nRent\t1500\t1650\nElectricity\t96.40\t112.80\nCoffee\t3.49\t4.19\nInternet\t65\t59.99\nSalary\t55000\t62000';
+  runBatch();track('batch_example');
+});
+$('bReset').addEventListener('click',()=>{$('bIn').value='';runBatch();$('bIn').focus();});
+$('bCopy').addEventListener('click',()=>{copyText(batchTable('\t'),$('bCopy'),'Copy table','Copied ✓');track('batch_copy');});
+$('bCsv').addEventListener('click',()=>{
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob(['﻿'+batchTable(',')+'\n'],{type:'text/csv;charset=utf-8'}));
+  a.download='percentage-changes.csv';
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  announce('CSV file downloaded',true);
+  track('batch_csv');
+});
+
+// ===== CHAINED CHANGES =====
+const CMAX=20;
+let _cc=null;
+function addStep(val){
+  if($('cSteps').children.length>=CMAX)return;
+  const row=document.createElement('div');
+  row.className='field c-step';
+  row.innerHTML=`<div><label></label><div class="iw"><button type="button" class="pm" tabindex="-1" aria-label="Toggle minus sign">±</button><input type="text" inputmode="decimal" class="has-suf"><span class="suf">%</span></div></div><button type="button" class="c-del">×</button>`;
+  row.querySelector('input').value=val||'';
+  row.querySelector('input').addEventListener('input',runChain);
+  row.querySelector('.c-del').addEventListener('click',()=>{
+    if($('cSteps').children.length>1)row.remove();else row.querySelector('input').value='';
+    numberSteps();runChain();
+  });
+  $('cSteps').appendChild(row);
+  numberSteps();
+}
+function numberSteps(){
+  const rows=[...$('cSteps').children];
+  rows.forEach((row,k)=>{
+    const id='cStep'+(k+1),inp=row.querySelector('input');
+    inp.id=id;inp.placeholder=k===0?'e.g. 20':k===1?'e.g. -10':'e.g. 5';
+    row.querySelector('label').htmlFor=id;
+    row.querySelector('label').textContent='Step '+(k+1);
+    row.querySelector('.c-del').setAttribute('aria-label','Remove step '+(k+1));
+  });
+  $('cAdd').disabled=rows.length>=CMAX;
+  $('cAdd').textContent=rows.length>=CMAX?`Up to ${CMAX} steps`:'+ Add step';
+}
+function runChain(){
+  const sRaw=$('cStart').value.trim();
+  const start=sRaw===''?100:pn(sRaw),s=symOf(sRaw);
+  const steps=[...$('cSteps').querySelectorAll('input')].map(i=>i.value.trim()).filter(v=>v!=='');
+  const res=$('cRes');
+  const empty=msg=>{res.innerHTML=`<div class="c-empty">${msg}</div>`;};
+  if(sRaw!==''&&isNaN(start))return empty('⚠ The starting value is not a number.');
+  if(steps.some(v=>!isNum(v)))return empty('⚠ One of the steps is not a number.');
+  if(!steps.length)return empty('Enter at least one percentage change to see the total.');
+  if(start===0)return empty('⚠ A starting value of 0 stays 0 after any percentage change.');
+  let v=start;const rows=[];
+  steps.forEach((x,k)=>{const p=pn(x);v=applyPct(v,p);rows.push([k+1,p,v]);});
+  const sum=steps.reduce((a,x)=>a+pn(x),0);
+  const total=(v-start)/Math.abs(start)*100;
+  const sg=(n,t)=>(n>0?'+':'')+(t===undefined?fm(n):t);
+  const ratio=1+total/100;
+  const avg=ratio>0?(Math.pow(ratio,1/steps.length)-1)*100:NaN;
+  let note='';
+  if(steps.length>1){
+    if(Math.abs(sum-total)<1e-9)note=`Here the total equals the sum of the steps: ${sg(total)}%.`;
+    else{const [a,b]=fmPair(sum,total);note=`Adding the steps gives ${sg(sum,a)}%, but the real total is <b>${sg(total,b)}%</b>.`;}
+    if(isFinite(avg))note+=` That equals an average of <b>${sg(avg)}%</b> per step, compounded.`;
+  }
+  res.innerHTML=
+    `<div class="rbox ${total>=0?'increase':'decrease'}"><div class="rl">Total change</div><div class="rv">${sg(total)}%</div><div class="rd">${money(start,s)} → <b>${money(v,s)}</b>${sRaw===''?' (starting from 100)':''}</div></div>`+
+    (note?`<div class="c-note">${note}</div>`:'')+
+    `<div class="b-wrap"><table class="b-tbl"><thead><tr><th>Step</th><th>Change</th><th>Value after</th></tr></thead><tbody>`+
+    `<tr><td>Start</td><td></td><td>${money(start,s)}</td></tr>`+
+    rows.map(r=>`<tr><td>${r[0]}</td><td class="${r[1]>=0?'up':'down'}">${sg(r[1])}%</td><td>${money(r[2],s)}</td></tr>`).join('')+
+    `</tbody></table></div>`;
+  announce(`Total change ${sg(total)}%`);
+  clearTimeout(_cc);_cc=setTimeout(()=>track('chain_calculate',{steps:steps.length}),1500);
+}
+$('cStart').addEventListener('input',runChain);
+$('cAdd').addEventListener('click',()=>{if($('cSteps').children.length>=CMAX)return;addStep();runChain();$('cSteps').lastElementChild.querySelector('input').focus();track('chain_add_step');});
+$('cReset').addEventListener('click',()=>{$('cStart').value='';$('cSteps').innerHTML='';addStep();addStep();runChain();$('cStart').focus();});
+addStep();addStep();runChain();
+
+renderHist();
+const q=window.SHARED||new URLSearchParams(location.search);
+if(q.has('from')&&q.has('to')&&isNum(q.get('from'))&&isNum(q.get('to'))&&pn(q.get('from'))!==0){
+  const qs=['$','€','£','¥','₹'].includes(q.get('cur'))?q.get('cur'):'';
+  setPair(qs+plain(pn(q.get('from'))),qs+plain(pn(q.get('to'))),true);
+  track('open_shared_link');
+}else{
+  calc();
+}
+</script>
+</body>
+</html>

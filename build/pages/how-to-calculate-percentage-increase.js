@@ -71,6 +71,8 @@ module.exports = {
 </tbody>
 </table>
 
+<p>For pay rises in particular, the <a href="/salary-increase-calculator/">salary increase calculator</a> works with monthly, yearly or hourly pay and also finds your new salary from a percentage.</p>
+
 <h2>Percentage Decrease Uses the Same Formula</h2>
 
 <p>When the new value is smaller, the same formula gives a negative answer, and the minus sign tells you it is a decrease. A jacket marked down from $150 to $120: (120 − 150) ÷ 150 × 100 = −20%, so the price fell 20%. You don't need a separate method, which is why many people simply calculate percentage increase and read a negative result as a drop.</p>
