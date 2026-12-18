@@ -3,6 +3,7 @@
 'use strict';
 const manualButton = document.currentScript?.hasAttribute('data-feedback-manual') ?? false;
 const lang = document.currentScript?.getAttribute('data-feedback-lang') === 'en' ? 'en' : 'zh';
+const introOverride = document.currentScript?.getAttribute('data-feedback-intro') ?? '';
 /** Public browser configuration only. Never put a service_role/secret key here. */
 const feedbackConfig = {
   url: 'https://zrwlljomdjqanttofqap.supabase.co',
@@ -20,6 +21,7 @@ const feedbackMessages = {
     limit: (minutes) => `同一网络每小时最多提交10次反馈，请约${minutes}分钟后再试。`,
     failed: (status) => `反馈提交失败（${status}），请稍后重试。`,
     timeout: '提交超时，请勿连续重复提交；可稍后重试。',
+    email: '邮箱格式不正确；不需要回复可以留空。',
   },
   en: {
     domain: "Couldn't detect this site's domain — please use feedback on an HTTP/HTTPS page.",
@@ -30,6 +32,7 @@ const feedbackMessages = {
     limit: (minutes) => `You can send up to 10 messages per hour from one network. Please try again in about ${minutes} min.`,
     failed: (status) => `Couldn't send your feedback (${status}). Please try again later.`,
     timeout: 'Sending timed out. Please wait a moment before trying again.',
+    email: "That email address doesn't look right. Leave it empty if you don't need a reply.",
   },
 };
 
@@ -42,11 +45,20 @@ function normalizeDomain(hostname, lang = 'zh') {
   return domain;
 }
 
-async function submitFeedback({ content, pageUrl, lang = 'zh' } = {}) {
+/**
+ * kind: 'bug' | 'idea' | 'other' (optional). email: optional reply address.
+ * The window size (e.g. 1440x900@2x) is attached to help reproduce layout problems.
+ */
+async function submitFeedback({ content, pageUrl, lang = 'zh', kind, email } = {}) {
   const m = feedbackMessages[lang] ?? feedbackMessages.zh;
   if (typeof content !== 'string' || !content.trim() || [...content.trim()].length > 5000) {
     throw new Error(m.length);
   }
+  const contactEmail = typeof email === 'string' && email.trim() ? email.trim() : null;
+  if (contactEmail && (contactEmail.length > 254 || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(contactEmail))) throw new Error(m.email);
+  const feedbackKind = ['bug', 'idea', 'other'].includes(kind) ? kind : null;
+  const ratio = Math.round((globalThis.devicePixelRatio || 1) * 100) / 100;
+  const viewport = globalThis.innerWidth ? `${Math.round(globalThis.innerWidth)}x${Math.round(globalThis.innerHeight)}@${ratio}x` : null;
   // Remove URL queries/fragments to avoid collecting tokens or personal query data.
   let cleanUrl = null;
   let domain;
@@ -68,7 +80,7 @@ async function submitFeedback({ content, pageUrl, lang = 'zh' } = {}) {
         'Content-Type': 'application/json',
         Prefer: 'return=minimal',
       },
-      body: JSON.stringify({ domain, content: content.trim(), page_url: cleanUrl }),
+      body: JSON.stringify({ domain, content: content.trim(), page_url: cleanUrl, kind: feedbackKind, contact_email: contactEmail, viewport }),
       signal: controller.signal,
       credentials: 'omit',
     });
@@ -95,13 +107,18 @@ const mount = () => {
 // Source appended to feedback.js by build-widget.mjs. Deploy feedback-widget.js only.
 if (!document.getElementById('website-feedback-widget')) {
   const text = {
-    zh: { title: '意见反馈', close: '关闭反馈窗口', intro: '遇到问题或有建议？告诉我们，帮助我们改进网站。', label: '反馈内容',
-      placeholder: '请描述遇到的问题或建议…', note: '提交时会附带当前网站域名和页面路径。请勿填写密码等敏感信息。', submit: '提交反馈',
-      sending: '正在提交…', sent: '反馈已提交，谢谢！', error: '暂时无法提交，请稍后重试。' },
-    en: { title: 'Send feedback', close: 'Close feedback', intro: 'Found a problem or have an idea? Tell us — we read every message and use it to improve.', label: 'Your feedback',
-      placeholder: 'What happened, or what would make it better?', note: "We'll include this page's address. Please don't share passwords or other private details.", submit: 'Send feedback',
-      sending: 'Sending…', sent: 'Thanks — your feedback was sent.', error: "Couldn't send right now. Please try again later." },
+    zh: { title: '意见反馈', close: '关闭反馈窗口', intro: '遇到问题或有建议？每条反馈都会被认真阅读，用来改进网站。', label: '反馈内容',
+      kindLabel: '类型', kinds: { bug: '问题', idea: '建议', other: '其他' },
+      placeholder: '请描述遇到的问题或建议…', emailLabel: '邮箱（选填）', emailHint: '如需回复请留下邮箱，只用于回复这条反馈，6 个月后删除。',
+      note: '提交时会附带当前页面地址、浏览器类型和窗口大小，方便排查问题。请勿填写密码等敏感信息。', submit: '提交反馈',
+      sending: '正在提交…', sent: '反馈已提交，谢谢！', sentReply: '反馈已提交，谢谢！我们会回复到你留下的邮箱。', error: '暂时无法提交，请稍后重试。' },
+    en: { title: 'Send feedback', close: 'Close feedback', intro: 'Found a problem or have an idea? Every message is read and used to improve the site.', label: 'Your feedback',
+      kindLabel: 'Type', kinds: { bug: 'Problem', idea: 'Idea', other: 'Other' },
+      placeholder: 'What happened, or what would make it better?', emailLabel: 'Email (optional)', emailHint: 'Only if you’d like a reply. Used just to answer this message and deleted after 6 months.',
+      note: "This page's address, your browser type and window size are included to help track problems down. Please don't share passwords or other private details.", submit: 'Send feedback',
+      sending: 'Sending…', sent: 'Thanks — your feedback was sent.', sentReply: 'Thanks — your feedback was sent. A reply will go to the email you gave.', error: "Couldn't send right now. Please try again later." },
   }[lang];
+  if (introOverride) text.intro = introOverride.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const host = document.createElement('div');
   host.id = 'website-feedback-widget';
   const root = host.attachShadow({ mode: 'open' });
@@ -109,9 +126,9 @@ if (!document.getElementById('website-feedback-widget')) {
     <style>
       :host { all: initial; font-family: var(--feedback-font, system-ui, sans-serif); color: var(--feedback-text, #182230); }
       * { box-sizing: border-box; }
-      button, textarea { font: inherit; }
+      button, textarea, input { font: inherit; }
       button { cursor: pointer; border: 0; border-radius: var(--feedback-radius, 10px); padding: 11px 17px; }
-      button:focus-visible, textarea:focus-visible { outline: 3px solid var(--feedback-focus, #86b7ff); outline-offset: 3px; }
+      button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 3px solid var(--feedback-focus, #86b7ff); outline-offset: 3px; }
       .open { position: fixed; bottom: max(22px, env(safe-area-inset-bottom)); right: 22px; z-index: 2147483000;
         color: white; background: var(--feedback-accent, #2463eb); box-shadow: 0 4px 18px #16356833; font-size: 14px; }
       dialog { color: var(--feedback-text, #182230); background: var(--feedback-surface, white); border: 0; border-radius: 18px; padding: 24px;
@@ -124,7 +141,18 @@ if (!document.getElementById('website-feedback-widget')) {
       label { display: block; font-size: 14px; margin-bottom: 8px; }
       textarea { display: block; width: 100%; min-height: 150px; resize: vertical; padding: 12px;
         border: 1px solid var(--feedback-border, #cbd5e1); border-radius: var(--feedback-radius, 10px); color: var(--feedback-text, #182230); background: white; font-size: 16px; }
-      .note { font-size: 12px; color: #667085; line-height: 1.6; }
+      .note, .hint { font-size: 12px; color: #667085; line-height: 1.6; }
+      .hint { margin: 6px 0 0; }
+      fieldset { border: 0; padding: 0; margin: 0 0 14px; }
+      legend { font-size: 14px; margin-bottom: 8px; padding: 0; }
+      .kinds { display: flex; gap: 8px; flex-wrap: wrap; }
+      .kinds label { margin: 0; display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; cursor: pointer;
+        border: 1px solid var(--feedback-border, #cbd5e1); border-radius: 999px; font-size: 14px; }
+      .kinds input { margin: 0; accent-color: var(--feedback-accent, #2463eb); }
+      .kinds label:has(input:checked) { border-color: var(--feedback-accent, #2463eb); background: color-mix(in srgb, var(--feedback-accent, #2463eb) 10%, transparent); }
+      .email { margin-top: 14px; }
+      input[type=email] { display: block; width: 100%; padding: 10px 12px; border: 1px solid var(--feedback-border, #cbd5e1);
+        border-radius: var(--feedback-radius, 10px); color: var(--feedback-text, #182230); background: white; font-size: 16px; }
       .submit { width: 100%; background: var(--feedback-accent, #2463eb); color: white; }
       .submit:disabled { opacity: .6; cursor: wait; }
       .status { font-size: 14px; line-height: 1.5; margin-bottom: 0; min-height: 21px; overflow-wrap: anywhere; }
@@ -134,8 +162,17 @@ if (!document.getElementById('website-feedback-widget')) {
       <div class="heading"><h2 id="feedback-heading">${text.title}</h2><button class="close" type="button" aria-label="${text.close}">×</button></div>
       <p class="intro">${text.intro}</p>
       <form>
+        <fieldset>
+          <legend>${text.kindLabel}</legend>
+          <div class="kinds">${Object.entries(text.kinds).map(([value, name]) => `<label><input type="radio" name="kind" value="${value}">${name}</label>`).join('')}</div>
+        </fieldset>
         <label for="feedback-content">${text.label}</label>
         <textarea id="feedback-content" required maxlength="5000" placeholder="${text.placeholder}"></textarea>
+        <div class="email">
+          <label for="feedback-email">${text.emailLabel}</label>
+          <input id="feedback-email" type="email" maxlength="254" autocomplete="email" inputmode="email">
+          <p class="hint">${text.emailHint}</p>
+        </div>
         <p class="note">${text.note}</p>
         <button class="submit" type="submit">${text.submit}</button>
         <p class="status" role="status" aria-live="polite"></p>
@@ -145,6 +182,7 @@ if (!document.getElementById('website-feedback-widget')) {
   const open = root.querySelector('.open');
   const form = root.querySelector('form');
   const field = root.querySelector('textarea');
+  const email = root.querySelector('input[type=email]');
   const submit = root.querySelector('.submit');
   const status = root.querySelector('.status');
   let pending = false;
@@ -175,11 +213,13 @@ if (!document.getElementById('website-feedback-widget')) {
     pending = true;
     submit.disabled = true;
     field.readOnly = true;
+    email.readOnly = true;
     status.textContent = text.sending;
     try {
-      await submitFeedback({ content: field.value, lang });
+      const wantsReply = !!email.value.trim();
+      await submitFeedback({ content: field.value, lang, kind: form.elements.kind.value || undefined, email: email.value });
       form.reset();
-      status.textContent = text.sent;
+      status.textContent = wantsReply ? text.sentReply : text.sent;
     } catch (error) {
       // Network failures surface as the browser's own wording ("Failed to fetch"); show the widget's message instead.
       status.textContent = error instanceof TypeError || !error.message ? text.error : error.message;
@@ -187,6 +227,7 @@ if (!document.getElementById('website-feedback-widget')) {
       pending = false;
       submit.disabled = false;
       field.readOnly = false;
+      email.readOnly = false;
     }
   });
   document.body.appendChild(host);

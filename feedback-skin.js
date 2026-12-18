@@ -1,6 +1,7 @@
 // ===== FEEDBACK DIALOG SKIN =====
 // The shared widget (/feedback-widget.js, kept identical to its source) renders a generic dialog in an open
-// shadow root. Restyle it as a notebook page like the rest of the site, and patch two widget gaps:
+// shadow root (selectors: dialog, .heading, h2, .close, .intro, label, legend, .kinds label/input, textarea,
+// input[type=email], .note, .hint, .submit, .status). Restyle it as a notebook page like the rest of the site, and patch two widget gaps:
 // a stale "sent"/error line when reopened, and focus dropping to the page while sending.
 (function(){
 const FEEDBACK_SKIN=`
@@ -15,15 +16,19 @@ const FEEDBACK_SKIN=`
   .close{width:40px;height:40px;padding:0;background:#f0ede6;border:1px solid #d4cfc6;border-radius:4px;color:#555;font-size:20px;line-height:1;}
   .close:hover{background:#1a3a35;color:#7dffc4;border-color:#1a3a35;}
   .intro{color:#555;font-size:14px;}
-  label{font-size:12px;font-weight:700;color:#555;}
+  label,legend{font-size:12px;font-weight:700;color:#555;}
+  .kinds label{border:2px solid #d4cfc6;border-radius:5px;background:#fff;color:#1a3a35;font-size:14px;min-height:40px;}
+  .kinds label:has(input:checked){border-color:#1a3a35;background:rgba(26,58,53,.08);}
+  .kinds input{accent-color:#1a3a35;}
   textarea{border:2px solid #d4cfc6;border-radius:5px;background:#fff;color:#1a3a35;font-family:'Nunito',sans-serif;font-size:16px;}
+  input[type=email]{border:2px solid #d4cfc6;border-radius:5px;background:#fff;color:#1a3a35;font-family:'Nunito',sans-serif;font-size:16px;}
   textarea::placeholder{color:#767676;}
-  .note{color:#6b6b6b;}
+  .note,.hint{color:#6b6b6b;}
   .submit{background:#1a3a35;color:#7dffc4;border-radius:4px;font-weight:800;min-height:44px;}
   .submit:hover{opacity:.88;}
   .status{color:#1a3a35;font-weight:700;}
-  button:focus-visible,textarea:focus-visible{outline:3px solid rgba(26,58,53,.35);outline-offset:2px;}
-  textarea:focus-visible{border-color:#1a3a35;}
+  button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid rgba(26,58,53,.35);outline-offset:2px;}
+  textarea:focus-visible,input[type=email]:focus-visible{border-color:#1a3a35;}
   @media (max-width:420px){dialog{padding:18px 16px 14px 34px;background-image:linear-gradient(to right,transparent 22px,#e8a0a0 22px,#e8a0a0 24px,transparent 24px),repeating-linear-gradient(to bottom,transparent 0,transparent 27px,rgba(212,220,232,.45) 27px,rgba(212,220,232,.45) 28px);}}
 `;
 (function feedbackSkin(){
